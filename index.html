@@ -204,7 +204,7 @@ tr:{h:"Ana Sayfa",t:"Görevler",f:"Arkadaşlar",w:"Cüzdan",bal:"Bakiye (USDT)",
 const NAMES={en:"English",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ar:"العربية",fa:"فارسی",hi:"हिन्दी",id:"Bahasa Indonesia",tr:"Türkçe"};
 
 const $=id=>document.getElementById(id);
-const withTO=(p,ms=15000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))]);
+const withTO=(p,l,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout: "+(l||""))),ms))]);
 const tg=window.Telegram?.WebApp;
 try{tg?.ready();tg?.expand();tg?.setHeaderColor?.("#0c0b1d");tg?.setBackgroundColor?.("#0c0b1d")}catch(e){}
 let lang="en";
@@ -391,18 +391,20 @@ async function boot(){
     db=getDatabase(initializeApp(C.firebase));
     uid=tu?String(tu.id):"demo";uref=ref(db,"users/"+uid);
     onValue(ref(db,".info/serverTimeOffset"),s=>{off=s.val()||0});
-    const snap=await withTO(get(uref)); // اگر خطا بدهد، چیزی بازنویسی نمی‌شود
+    const snap=await withTO(get(uref),"read profile"); // اگر خطا بدهد، چیزی بازنویسی نمی‌شود
     bm("2/3 Loading profile…");
     if(!snap.exists()){
       const sp=tg?.initDataUnsafe?.start_param;
       const by=(sp&&/^\d+$/.test(sp)&&sp!==uid)?sp:null;
-      await set(uref,{bal:0,ads:0,adsToday:0,adsDay:day(),tasks:{},active:false,refBy:by,refEarn:0,name:tu?.first_name||"",username:tu?.username||"",created:now()});
-      if(by)await set(ref(db,`refs/${by}/${uid}`),{active:false});
+      bm("3/3 Creating profile…");
+      await withTO(set(uref,{bal:0,ads:0,adsToday:0,adsDay:day(),tasks:{},active:false,refBy:by,refEarn:0,name:tu?.first_name||"",username:tu?.username||"",created:now()}),"create profile (check Rules write access)");
+      if(by)await withTO(set(ref(db,`refs/${by}/${uid}`),{active:false}),"referral link");
     }
-    onValue(uref,s=>{U=s.val();render()});
+    let first;const ready=new Promise(r=>first=r);
+    onValue(uref,s=>{U=s.val();render();if(U)first()},e=>bm("Error: "+e.message));
     onValue(ref(db,"refs/"+uid),s=>{REFS=s.val()||{};render()});
     onValue(ref(db,"wd/"+uid),s=>{WD=s.val()||{};render()});
-    U=(await withTO(get(uref))).val();
+    await withTO(ready,"first data");
     if(C.gigapubId){const s=document.createElement("script");s.src="https://ad.gigapub.tech/script?id="+encodeURIComponent(C.gigapubId);document.head.append(s)}
     const sel=$("lang");Object.entries(NAMES).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;sel.append(o)});
     sel.value=lang;
