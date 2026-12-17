@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Lumina Rewards</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<style>
+:root{--bg:#0c0b1d;--card:#16152e;--card2:#1e1c3d;--line:#2d2a58;--tx:#f3f0ff;--sub:#9d98c7;--lum:#ffd166;--vio:#7a63ff;--ok:#4be3b0;--bad:#ff6b81}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari",sans-serif}
+body{padding:env(safe-area-inset-top) 0 0;background:radial-gradient(120% 60% at 50% -10%,#2a2368 0%,transparent 60%),var(--bg);background-attachment:fixed}
+button,select,input{font:inherit;color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.2px;display:flex;gap:8px;align-items:center}
+.brand i{font-style:normal;color:var(--lum);text-shadow:0 0 14px var(--lum)}
+select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;max-width:150px}
+main{padding:6px 16px calc(96px + env(safe-area-inset-bottom))}
+.pane{display:none}.pane.on{display:block}
+h2{font-size:20px;margin:8px 0 4px}
+.sub,.cap{color:var(--sub);font-size:13px}
+.cap{text-align:center;margin-top:10px}
+.hero{text-align:center;padding:20px 8px 6px}
+.hero small{color:var(--sub)}
+.hero h1{font-size:46px;font-weight:800;margin:2px 0 12px;color:var(--lum);text-shadow:0 0 28px rgba(255,209,102,.35);direction:ltr}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--sub)}
+.chips b{color:var(--tx);direction:ltr;display:inline-block}
+.ring{position:relative;display:block;margin:22px auto 0;width:210px;height:210px;border:0;background:none;cursor:pointer}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--lum);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px rgba(255,209,102,.7))}
+.ring .in{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2f86,#1b1840 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 40px rgba(122,99,255,.45),inset 0 0 22px rgba(255,209,102,.12);transition:transform .15s}
+.ring:active .in{transform:scale(.96)}
+.ring .pl{font-size:34px;color:var(--lum)}
+.ring b{font-size:17px}
+.ring small{color:var(--sub);font-size:12px;direction:ltr}
+.ring:disabled{opacity:.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.task{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.task .ic{width:42px;height:42px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:20px}
+.task b{display:block}.task em{font-style:normal;color:var(--ok);font-size:13px;direction:ltr;display:inline-block}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--vio);color:#fff}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.ok{background:rgba(75,227,176,.15);color:var(--ok);cursor:default}
+.btn.full{width:100%;padding:14px;background:linear-gradient(135deg,var(--vio),#a06bff)}
+.btn:disabled{opacity:.5}
+.link{display:flex;gap:8px;margin:12px 0}
+.link input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;direction:ltr;font-size:12px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.grid b{display:block;font-size:24px;direction:ltr}.grid span{color:var(--sub);font-size:12px}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--lum));transition:width .4s}
+.lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.lbl b{color:var(--tx);direction:ltr}
+.rew{display:flex;gap:8px;margin-top:6px;direction:ltr;justify-content:center}
+.rew span{flex:1;text-align:center;background:var(--card2);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:700;color:var(--lum)}
+.req{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.req span{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--card2);color:var(--sub)}
+.req span.y{background:rgba(75,227,176,.15);color:var(--ok)}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
+input.in{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;outline:0}
+input.in:focus{border-color:var(--vio)}
+.h{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.h:last-child{border:0}.h small{display:block;color:var(--sub);word-break:break-all;direction:ltr}
+.st0{color:var(--lum)}.st1{color:var(--ok)}.st2{color:var(--bad)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:auto;display:flex;background:rgba(22,21,46,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px}
+nav button{flex:1;background:none;border:0;border-radius:16px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);font-size:11px;cursor:pointer}
+nav button span{font-size:20px}
+nav button.on{background:var(--card2);color:var(--lum)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:var(--card2);border:1px solid var(--line);padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88%;text-align:center;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{border-color:var(--bad)}
+#boot{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;z-index:30;padding:24px}
+.sp{width:38px;height:38px;border:3px solid var(--line);border-top-color:var(--lum);border-radius:50%;animation:s .8s linear infinite;margin:0 auto 12px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp{animation-duration:3s}.bar i,.ring .fg{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="boot"><div><div class="sp"></div><p id="bootMsg">Lumina Rewards…</p></div></div>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand"><i>✦</i> Lumina</div>
+    <select id="lang" aria-label="Language"></select>
+  </header>
+  <main>
+    <section id="p-h" class="pane on">
+      <div class="hero">
+        <small data-i="bal"></small>
+        <h1 id="bal">0.00000</h1>
+        <div class="chips">
+          <span><em data-i="stat"></em> <b id="sAds">0</b></span>
+          <span><em data-i="refe"></em> <b id="sRef">$0</b></span>
+        </div>
+      </div>
+      <button id="adBtn" class="ring" type="button">
+        <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle id="arc" class="fg" cx="60" cy="60" r="54"/></svg>
+        <div class="in"><span class="pl">▶</span><b data-i="watch"></b><small id="perAd"></small></div>
+      </button>
+      <p class="cap"><span data-i="today"></span>: <b id="tCnt" style="direction:ltr;display:inline-block">0/50</b></p>
+    </section>
+
+    <section id="p-t" class="pane">
+      <h2 data-i="tk"></h2>
+      <p class="sub" data-i="tkd"></p>
+      <div id="tList"></div>
+    </section>
+
+    <section id="p-f" class="pane">
+      <h2 data-i="inv"></h2>
+      <div class="card">
+        <p class="sub" id="invD"></p>
+        <div class="link"><input id="invLink" readonly><button class="btn ghost" id="copyBtn" type="button" data-i="copy"></button></div>
+        <button class="btn full" id="shareBtn" type="button" data-i="share"></button>
+        <div class="rew" id="rew"></div>
+      </div>
+      <div class="grid">
+        <div><b id="fAct">0</b><span data-i="act"></span></div>
+        <div><b id="fAll">0</b><span data-i="all"></span></div>
+      </div>
+      <div class="card">
+        <p class="sub" id="stepsT"></p>
+        <div class="lbl" style="margin-top:10px"><span>▶</span><b id="pAdsT">0/50</b></div><div class="bar"><i id="pAds"></i></div>
+        <div class="lbl"><span>✓</span><b id="pTkT">0/3</b></div><div class="bar" style="margin-bottom:0"><i id="pTk"></i></div>
+      </div>
+    </section>
+
+    <section id="p-w" class="pane">
+      <h2 data-i="wd"></h2>
+      <p class="sub" id="wMin"></p>
+      <div class="req" id="req"></div>
+      <div class="card" style="margin-top:0">
+        <label data-i="amt"></label><input class="in" id="amt" type="number" step="0.01" inputmode="decimal" style="direction:ltr">
+        <label data-i="adr"></label><input class="in" id="adr" placeholder="T..." autocomplete="off" style="direction:ltr">
+        <button class="btn full" id="wBtn" type="button" style="margin-top:16px" data-i="sub"></button>
+      </div>
+      <h2 style="margin-top:20px" data-i="hist"></h2>
+      <div class="card" id="hist" style="margin-top:8px"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="on" data-tab="h" type="button"><span>✦</span><i data-i="h" style="font-style:normal"></i></button>
+    <button data-tab="t" type="button"><span>✓</span><i data-i="t" style="font-style:normal"></i></button>
+    <button data-tab="f" type="button"><span>👥</span><i data-i="f" style="font-style:normal"></i></button>
+    <button data-tab="w" type="button"><span>💳</span><i data-i="w" style="font-style:normal"></i></button>
+  </nav>
+</div>
+<div id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getDatabase,ref,get,set,push,onValue,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+/* ============ تنظیمات: فقط این بخش را ویرایش کنید ============ */
+const C={
+  firebase:{ // از Firebase Console > Project settings > Your apps > Web app
+    apiKey:"PASTE_API_KEY",
+    authDomain:"PASTE_PROJECT.firebaseapp.com",
+    databaseURL:"https://PASTE_PROJECT-default-rtdb.firebaseio.com",
+    projectId:"PASTE_PROJECT",
+    appId:"PASTE_APP_ID"
+  },
+  bot:"LuminaApp1_bot", app:"app",
+  adsgramBlockId:"PASTE_BLOCK_ID",   // از پنل AdsGram
+  gigapubId:"",                       // اختیاری: شناسهٔ GigaPub (فقط وقتی AdsGram تبلیغ نداشت)
+  adReward:0.00025, dailyCap:50, taskReward:0.04,
+  refRewards:[0.08,0.02,0.01], needAds:50, needTasks:3,
+  minWithdraw:3, needFriends:3, holdHours:24,
+  tasks:[
+    {id:"news",title:"Lumina News",url:"https://t.me/PASTE_CHANNEL_1"},
+    {id:"support",title:"Lumina Support",url:"https://t.me/PASTE_CHANNEL_2"},
+    {id:"pay",title:"Lumina Payments",url:"https://t.me/PASTE_CHANNEL_3"}
+  ]
+};
+/* ============================================================ */
+
+const L={
+en:{h:"Home",t:"Tasks",f:"Friends",w:"Wallet",bal:"Balance (USDT)",watch:"Watch ad",per:"per ad",today:"Today",noad:"No ad available. Try again later.",got:"Earned",lim:"Daily limit reached",tk:"Tasks",tkd:"Open the link, then tap Check.",join:"Open",chk:"Check",done:"Done",wait:"Complete the task first.",inv:"Invite friends",invd:"Your friend becomes active after {a} ads and {k} tasks. Then you earn up to 3 levels.",copy:"Copy link",copied:"Copied",share:"Share",act:"Active friends",all:"Invited",refe:"Referral earnings",wd:"Withdraw",wmin:"Minimum ${m} · active friends: {f}",amt:"Amount (USDT)",adr:"USDT TRC20 address",sub:"Request withdrawal",hist:"History",none:"Nothing yet",s0:"Pending",s1:"Paid",s2:"Rejected",eAdr:"Invalid TRC20 address",eLow:"Amount is below the minimum or above your balance",eFr:"You need more active friends",eOpen:"You already have a pending request",ok:"Request sent",stat:"Total ads",steps:"Activation: {a} ads + {k} tasks",cfg:"App not configured",err:"Connection error. Reopen the app."},
+es:{h:"Inicio",t:"Tareas",f:"Amigos",w:"Cartera",bal:"Saldo (USDT)",watch:"Ver anuncio",per:"por anuncio",today:"Hoy",noad:"No hay anuncios. Inténtalo más tarde.",got:"Ganado",lim:"Límite diario alcanzado",tk:"Tareas",tkd:"Abre el enlace y pulsa Verificar.",join:"Abrir",chk:"Verificar",done:"Hecho",wait:"Completa primero la tarea.",inv:"Invita amigos",invd:"Tu amigo se activa tras {a} anuncios y {k} tareas. Entonces ganas hasta 3 niveles.",copy:"Copiar enlace",copied:"Copiado",share:"Compartir",act:"Amigos activos",all:"Invitados",refe:"Ganancias por referidos",wd:"Retirar",wmin:"Mínimo ${m} · amigos activos: {f}",amt:"Importe (USDT)",adr:"Dirección USDT TRC20",sub:"Solicitar retiro",hist:"Historial",none:"Aún nada",s0:"Pendiente",s1:"Pagado",s2:"Rechazado",eAdr:"Dirección TRC20 no válida",eLow:"Importe menor al mínimo o mayor que tu saldo",eFr:"Necesitas más amigos activos",eOpen:"Ya tienes una solicitud pendiente",ok:"Solicitud enviada",stat:"Anuncios totales",steps:"Activación: {a} anuncios + {k} tareas",cfg:"App no configurada",err:"Error de conexión. Reabre la app."},
+fr:{h:"Accueil",t:"Tâches",f:"Amis",w:"Portefeuille",bal:"Solde (USDT)",watch:"Regarder une pub",per:"par pub",today:"Aujourd'hui",noad:"Aucune pub disponible. Réessayez plus tard.",got:"Gagné",lim:"Limite quotidienne atteinte",tk:"Tâches",tkd:"Ouvrez le lien puis appuyez sur Vérifier.",join:"Ouvrir",chk:"Vérifier",done:"Terminé",wait:"Terminez d'abord la tâche.",inv:"Inviter des amis",invd:"Votre ami devient actif après {a} pubs et {k} tâches. Vous gagnez alors jusqu'à 3 niveaux.",copy:"Copier le lien",copied:"Copié",share:"Partager",act:"Amis actifs",all:"Invités",refe:"Gains de parrainage",wd:"Retirer",wmin:"Minimum ${m} · amis actifs : {f}",amt:"Montant (USDT)",adr:"Adresse USDT TRC20",sub:"Demander un retrait",hist:"Historique",none:"Rien pour l'instant",s0:"En attente",s1:"Payé",s2:"Refusé",eAdr:"Adresse TRC20 invalide",eLow:"Montant inférieur au minimum ou supérieur au solde",eFr:"Il faut plus d'amis actifs",eOpen:"Vous avez déjà une demande en attente",ok:"Demande envoyée",stat:"Pubs totales",steps:"Activation : {a} pubs + {k} tâches",cfg:"Application non configurée",err:"Erreur de connexion. Rouvrez l'app."},
+pt:{h:"Início",t:"Tarefas",f:"Amigos",w:"Carteira",bal:"Saldo (USDT)",watch:"Ver anúncio",per:"por anúncio",today:"Hoje",noad:"Sem anúncios disponíveis. Tente depois.",got:"Ganho",lim:"Limite diário atingido",tk:"Tarefas",tkd:"Abra o link e toque em Verificar.",join:"Abrir",chk:"Verificar",done:"Feito",wait:"Conclua a tarefa primeiro.",inv:"Convide amigos",invd:"Seu amigo fica ativo após {a} anúncios e {k} tarefas. Então você ganha em até 3 níveis.",copy:"Copiar link",copied:"Copiado",share:"Compartilhar",act:"Amigos ativos",all:"Convidados",refe:"Ganhos de indicação",wd:"Sacar",wmin:"Mínimo ${m} · amigos ativos: {f}",amt:"Valor (USDT)",adr:"Endereço USDT TRC20",sub:"Solicitar saque",hist:"Histórico",none:"Nada ainda",s0:"Pendente",s1:"Pago",s2:"Rejeitado",eAdr:"Endereço TRC20 inválido",eLow:"Valor abaixo do mínimo ou acima do saldo",eFr:"Você precisa de mais amigos ativos",eOpen:"Você já tem um pedido pendente",ok:"Pedido enviado",stat:"Total de anúncios",steps:"Ativação: {a} anúncios + {k} tarefas",cfg:"App não configurado",err:"Erro de conexão. Reabra o app."},
+ru:{h:"Главная",t:"Задания",f:"Друзья",w:"Кошелёк",bal:"Баланс (USDT)",watch:"Смотреть рекламу",per:"за рекламу",today:"Сегодня",noad:"Реклама недоступна. Попробуйте позже.",got:"Заработано",lim:"Дневной лимит достигнут",tk:"Задания",tkd:"Откройте ссылку и нажмите «Проверить».",join:"Открыть",chk:"Проверить",done:"Готово",wait:"Сначала выполните задание.",inv:"Пригласить друзей",invd:"Друг становится активным после {a} реклам и {k} заданий. Тогда вы получаете награду до 3 уровней.",copy:"Копировать ссылку",copied:"Скопировано",share:"Поделиться",act:"Активные друзья",all:"Приглашено",refe:"Доход от рефералов",wd:"Вывод",wmin:"Минимум ${m} · активных друзей: {f}",amt:"Сумма (USDT)",adr:"Адрес USDT TRC20",sub:"Запросить вывод",hist:"История",none:"Пока пусто",s0:"В ожидании",s1:"Выплачено",s2:"Отклонено",eAdr:"Неверный адрес TRC20",eLow:"Сумма меньше минимума или больше баланса",eFr:"Нужно больше активных друзей",eOpen:"У вас уже есть активная заявка",ok:"Заявка отправлена",stat:"Всего реклам",steps:"Активация: {a} реклам + {k} заданий",cfg:"Приложение не настроено",err:"Ошибка соединения. Откройте приложение снова."},
+ar:{h:"الرئيسية",t:"المهام",f:"الأصدقاء",w:"المحفظة",bal:"الرصيد (USDT)",watch:"شاهد إعلانًا",per:"لكل إعلان",today:"اليوم",noad:"لا يوجد إعلان حاليًا. حاول لاحقًا.",got:"تم الربح",lim:"تم بلوغ الحد اليومي",tk:"المهام",tkd:"افتح الرابط ثم اضغط تحقق.",join:"فتح",chk:"تحقق",done:"تم",wait:"أكمل المهمة أولًا.",inv:"ادعُ أصدقاءك",invd:"يصبح صديقك نشطًا بعد {a} إعلانًا و{k} مهام. عندها تربح حتى 3 مستويات.",copy:"نسخ الرابط",copied:"تم النسخ",share:"مشاركة",act:"الأصدقاء النشطون",all:"المدعوون",refe:"أرباح الإحالة",wd:"سحب",wmin:"الحد الأدنى ${m} · الأصدقاء النشطون: {f}",amt:"المبلغ (USDT)",adr:"عنوان USDT TRC20",sub:"طلب سحب",hist:"السجل",none:"لا شيء بعد",s0:"قيد الانتظار",s1:"مدفوع",s2:"مرفوض",eAdr:"عنوان TRC20 غير صالح",eLow:"المبلغ أقل من الحد الأدنى أو أكبر من رصيدك",eFr:"تحتاج إلى مزيد من الأصدقاء النشطين",eOpen:"لديك طلب قيد الانتظار بالفعل",ok:"تم إرسال الطلب",stat:"إجمالي الإعلانات",steps:"التفعيل: {a} إعلانًا + {k} مهام",cfg:"التطبيق غير مهيأ",err:"خطأ في الاتصال. أعد فتح التطبيق."},
+fa:{h:"خانه",t:"وظایف",f:"دوستان",w:"کیف پول",bal:"موجودی (USDT)",watch:"تماشای تبلیغ",per:"برای هر تبلیغ",today:"امروز",noad:"تبلیغی موجود نیست. بعداً دوباره تلاش کنید.",got:"دریافت شد",lim:"به سقف روزانه رسیدید",tk:"وظایف",tkd:"لینک را باز کنید و سپس «بررسی» را بزنید.",join:"باز کردن",chk:"بررسی",done:"انجام شد",wait:"ابتدا وظیفه را انجام دهید.",inv:"دعوت دوستان",invd:"دوست شما پس از {a} تبلیغ و {k} وظیفه فعال می‌شود. آن‌وقت تا ۳ سطح پاداش می‌گیرید.",copy:"کپی لینک",copied:"کپی شد",share:"اشتراک‌گذاری",act:"دوستان فعال",all:"دعوت‌شده‌ها",refe:"درآمد دعوت",wd:"برداشت",wmin:"حداقل ${m} · دوستان فعال: {f}",amt:"مبلغ (USDT)",adr:"آدرس USDT TRC20",sub:"درخواست برداشت",hist:"تاریخچه",none:"هنوز چیزی نیست",s0:"در انتظار",s1:"پرداخت‌شده",s2:"ردشده",eAdr:"آدرس TRC20 نامعتبر است",eLow:"مبلغ کمتر از حداقل یا بیشتر از موجودی است",eFr:"به دوستان فعال بیشتری نیاز دارید",eOpen:"یک درخواست در انتظار دارید",ok:"درخواست ارسال شد",stat:"کل تبلیغ‌ها",steps:"فعال‌سازی: {a} تبلیغ + {k} وظیفه",cfg:"برنامه پیکربندی نشده است",err:"خطای اتصال. برنامه را دوباره باز کنید."},
+hi:{h:"होम",t:"कार्य",f:"दोस्त",w:"वॉलेट",bal:"बैलेंस (USDT)",watch:"विज्ञापन देखें",per:"प्रति विज्ञापन",today:"आज",noad:"अभी कोई विज्ञापन उपलब्ध नहीं। बाद में कोशिश करें।",got:"कमाया",lim:"दैनिक सीमा पूरी हो गई",tk:"कार्य",tkd:"लिंक खोलें, फिर जाँचें दबाएँ।",join:"खोलें",chk:"जाँचें",done:"पूरा",wait:"पहले कार्य पूरा करें।",inv:"दोस्तों को आमंत्रित करें",invd:"आपका दोस्त {a} विज्ञापन और {k} कार्य के बाद सक्रिय होता है। तब आपको 3 स्तर तक इनाम मिलता है।",copy:"लिंक कॉपी करें",copied:"कॉपी हुआ",share:"शेयर",act:"सक्रिय दोस्त",all:"आमंत्रित",refe:"रेफरल कमाई",wd:"निकासी",wmin:"न्यूनतम ${m} · सक्रिय दोस्त: {f}",amt:"राशि (USDT)",adr:"USDT TRC20 पता",sub:"निकासी अनुरोध",hist:"इतिहास",none:"अभी कुछ नहीं",s0:"लंबित",s1:"भुगतान हुआ",s2:"अस्वीकृत",eAdr:"अमान्य TRC20 पता",eLow:"राशि न्यूनतम से कम या बैलेंस से अधिक है",eFr:"और सक्रिय दोस्त चाहिए",eOpen:"आपका एक अनुरोध पहले से लंबित है",ok:"अनुरोध भेजा गया",stat:"कुल विज्ञापन",steps:"सक्रियण: {a} विज्ञापन + {k} कार्य",cfg:"ऐप कॉन्फ़िगर नहीं है",err:"कनेक्शन त्रुटि। ऐप दोबारा खोलें।"},
+id:{h:"Beranda",t:"Tugas",f:"Teman",w:"Dompet",bal:"Saldo (USDT)",watch:"Tonton iklan",per:"per iklan",today:"Hari ini",noad:"Iklan belum tersedia. Coba lagi nanti.",got:"Diperoleh",lim:"Batas harian tercapai",tk:"Tugas",tkd:"Buka tautan, lalu ketuk Periksa.",join:"Buka",chk:"Periksa",done:"Selesai",wait:"Selesaikan tugas dulu.",inv:"Undang teman",invd:"Temanmu aktif setelah {a} iklan dan {k} tugas. Lalu kamu dapat hadiah hingga 3 level.",copy:"Salin tautan",copied:"Disalin",share:"Bagikan",act:"Teman aktif",all:"Diundang",refe:"Penghasilan referral",wd:"Tarik",wmin:"Minimum ${m} · teman aktif: {f}",amt:"Jumlah (USDT)",adr:"Alamat USDT TRC20",sub:"Ajukan penarikan",hist:"Riwayat",none:"Belum ada",s0:"Menunggu",s1:"Dibayar",s2:"Ditolak",eAdr:"Alamat TRC20 tidak valid",eLow:"Jumlah di bawah minimum atau melebihi saldo",eFr:"Butuh lebih banyak teman aktif",eOpen:"Kamu masih punya permintaan tertunda",ok:"Permintaan terkirim",stat:"Total iklan",steps:"Aktivasi: {a} iklan + {k} tugas",cfg:"Aplikasi belum dikonfigurasi",err:"Kesalahan koneksi. Buka ulang aplikasi."},
+tr:{h:"Ana Sayfa",t:"Görevler",f:"Arkadaşlar",w:"Cüzdan",bal:"Bakiye (USDT)",watch:"Reklam izle",per:"reklam başına",today:"Bugün",noad:"Reklam yok. Daha sonra tekrar deneyin.",got:"Kazanıldı",lim:"Günlük sınıra ulaşıldı",tk:"Görevler",tkd:"Bağlantıyı açın, sonra Kontrol Et'e dokunun.",join:"Aç",chk:"Kontrol Et",done:"Tamam",wait:"Önce görevi tamamlayın.",inv:"Arkadaşlarını davet et",invd:"Arkadaşın {a} reklam ve {k} görevden sonra aktif olur. O zaman 3 seviyeye kadar kazanırsın.",copy:"Bağlantıyı kopyala",copied:"Kopyalandı",share:"Paylaş",act:"Aktif arkadaşlar",all:"Davetliler",refe:"Davet kazancı",wd:"Çekim",wmin:"Minimum ${m} · aktif arkadaş: {f}",amt:"Tutar (USDT)",adr:"USDT TRC20 adresi",sub:"Çekim talep et",hist:"Geçmiş",none:"Henüz yok",s0:"Beklemede",s1:"Ödendi",s2:"Reddedildi",eAdr:"Geçersiz TRC20 adresi",eLow:"Tutar minimumun altında veya bakiyenin üstünde",eFr:"Daha fazla aktif arkadaş gerekli",eOpen:"Bekleyen bir talebiniz var",ok:"Talep gönderildi",stat:"Toplam reklam",steps:"Aktivasyon: {a} reklam + {k} görev",cfg:"Uygulama yapılandırılmamış",err:"Bağlantı hatası. Uygulamayı yeniden açın."}
+};
+const NAMES={en:"English",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ar:"العربية",fa:"فارسی",hi:"हिन्दी",id:"Bahasa Indonesia",tr:"Türkçe"};
+
+const $=id=>document.getElementById(id);
+const tg=window.Telegram?.WebApp;
+try{tg?.ready();tg?.expand();tg?.setHeaderColor?.("#0c0b1d");tg?.setBackgroundColor?.("#0c0b1d")}catch(e){}
+let lang="en";
+try{lang=localStorage.getItem("lr_lang")||""}catch(e){}
+if(!L[lang]){const c=(tg?.initDataUnsafe?.user?.language_code||"en").slice(0,2);lang=L[c]?c:"en"}
+const fmt=(s,o)=>Object.entries(o||{}).reduce((r,[k,v])=>r.split("{"+k+"}").join(v),s);
+const t=(k,o)=>fmt((L[lang]&&L[lang][k])||L.en[k]||k,o);
+const toast=(m,bad)=>{const e=$("toast");e.textContent=m;e.className="show"+(bad?" bad":"");clearTimeout(toast.i);toast.i=setTimeout(()=>e.className="",2800)};
+
+let db,uid,uref,U=null,off=0,busy=false,WD={},REFS={},clicked={};
+const now=()=>Date.now()+off;
+const day=()=>new Date(now()).toISOString().slice(0,10);
+const r6=n=>+(+n).toFixed(6);
+const tu=tg?.initDataUnsafe?.user;
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar"||lang==="fa")?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  render();
+}
+
+function render(){
+  if(!U)return;
+  const d=U.adsDay===day()?(U.adsToday||0):0;
+  const nT=Object.keys(U.tasks||{}).length, ads=U.ads||0;
+  $("bal").textContent=(U.bal||0).toFixed(5);
+  $("sAds").textContent=ads;
+  $("sRef").textContent="$"+(U.refEarn||0).toFixed(4);
+  $("tCnt").textContent=d+"/"+C.dailyCap;
+  $("arc").style.strokeDashoffset=339.3*(1-Math.min(d/C.dailyCap,1));
+  $("perAd").textContent="+$"+C.adReward+" "+t("per");
+  // tasks
+  const tl=$("tList");tl.innerHTML="";
+  C.tasks.forEach(k=>{
+    const done=!!(U.tasks&&U.tasks[k.id]);
+    const el=document.createElement("div");el.className="task";
+    const ic=document.createElement("div");ic.className="ic";ic.textContent="📢";
+    const g=document.createElement("div");g.className="grow";
+    const b=document.createElement("b");b.textContent=k.title;
+    const em=document.createElement("em");em.textContent="+$"+C.taskReward;
+    g.append(b,em);
+    const btn=document.createElement("button");btn.type="button";btn.className="btn";
+    if(done){btn.className="btn ok";btn.textContent="✓ "+t("done")}
+    else if(clicked[k.id]){btn.textContent=t("chk");btn.onclick=()=>checkTask(k)}
+    else{btn.textContent=t("join");btn.onclick=()=>openTask(k)}
+    el.append(ic,g,btn);tl.append(el);
+  });
+  // friends
+  const fr=Object.values(REFS);const fa=fr.filter(x=>x&&x.active).length;
+  $("fAct").textContent=fa;$("fAll").textContent=fr.length;
+  $("invD").textContent=t("invd",{a:C.needAds,k:C.needTasks});
+  $("rew").innerHTML="";C.refRewards.forEach((v,i)=>{const s=document.createElement("span");s.textContent="L"+(i+1)+" · $"+v;$("rew").append(s)});
+  $("stepsT").textContent=t("steps",{a:C.needAds,k:C.needTasks});
+  $("pAdsT").textContent=Math.min(ads,C.needAds)+"/"+C.needAds;$("pAds").style.width=Math.min(ads/C.needAds,1)*100+"%";
+  $("pTkT").textContent=Math.min(nT,C.needTasks)+"/"+C.needTasks;$("pTk").style.width=Math.min(nT/C.needTasks,1)*100+"%";
+  // wallet
+  $("wMin").textContent=t("wmin",{m:C.minWithdraw,f:C.needFriends});
+  const rq=$("req");rq.innerHTML="";
+  [[(U.bal||0)>=C.minWithdraw,"$"+(U.bal||0).toFixed(2)+" / $"+C.minWithdraw],[fa>=C.needFriends,"👥 "+fa+" / "+C.needFriends]].forEach(([y,x])=>{const s=document.createElement("span");s.className=y?"y":"";s.textContent=(y?"✓ ":"")+x;s.style.direction="ltr";rq.append(s)});
+  const h=$("hist");h.innerHTML="";
+  const ws=Object.values(WD).sort((a,b)=>b.at-a.at);
+  if(!ws.length){h.innerHTML='<p class="sub" style="text-align:center"></p>';h.firstChild.textContent=t("none")}
+  ws.forEach(x=>{
+    const r=document.createElement("div");r.className="h";
+    const l=document.createElement("div");const a=document.createElement("b");a.textContent="$"+x.amt;a.style.direction="ltr";
+    const s=document.createElement("small");s.textContent=x.addr;l.append(a,s);
+    const st=document.createElement("div");st.className="st"+x.status;st.textContent=t("s"+x.status);
+    r.append(l,st);h.append(r);
+  });
+}
+
+/* ---------- پاداش‌ها ---------- */
+async function addBal(amount,extra){
+  await runTransaction(uref,u=>{if(!u)return u;u.bal=r6((u.bal||0)+amount);if(extra)Object.assign(u,extra(u));return u});
+}
+async function rewardAd(){
+  let ok=false;
+  await runTransaction(uref,u=>{
+    ok=false;if(!u)return u;
+    const d=day();if(u.adsDay!==d){u.adsDay=d;u.adsToday=0}
+    if((u.adsToday||0)>=C.dailyCap)return;
+    u.adsToday=(u.adsToday||0)+1;u.ads=(u.ads||0)+1;u.bal=r6((u.bal||0)+C.adReward);ok=true;return u;
+  });
+  if(ok){toast("+$"+C.adReward+" ✓");await checkActivation()}
+  return ok;
+}
+async function showAd(){
+  if(busy||!U)return;
+  if(U.adsDay===day()&&(U.adsToday||0)>=C.dailyCap)return toast(t("lim"),1);
+  busy=true;$("adBtn").disabled=true;
+  let done=false,tryGiga=false;
+  try{
+    const c=window.Adsgram&&C.adsgramBlockId&&!C.adsgramBlockId.startsWith("PASTE")?window.Adsgram.init({blockId:C.adsgramBlockId}):null;
+    if(c){const r=await c.show();done=!!(r&&r.done)}else tryGiga=true;
+  }catch(e){tryGiga=!!(e&&e.error)}
+  if(!done&&tryGiga&&C.gigapubId&&typeof window.showGiga==="function"){
+    try{await window.showGiga();done=true}catch(e){}
+  }
+  if(done){try{await rewardAd()}catch(e){toast(t("err"),1)}}
+  else if(tryGiga)toast(t("noad"),1);
+  setTimeout(()=>{busy=false;$("adBtn").disabled=false},3000);
+}
+
+/* ---------- تسک‌ها ---------- */
+function openLink(u){try{/^https:\/\/t\.me\//.test(u)&&tg?.openTelegramLink?tg.openTelegramLink(u):(tg?.openLink?tg.openLink(u):window.open(u,"_blank"))}catch(e){window.open(u,"_blank")}}
+function openTask(k){openLink(k.url);clicked[k.id]=now();render()}
+async function checkTask(k){
+  if(now()-clicked[k.id]<8000)return toast(t("wait"),1);
+  let ok=false;
+  await runTransaction(uref,u=>{
+    ok=false;if(!u)return u;u.tasks=u.tasks||{};if(u.tasks[k.id])return;
+    u.tasks[k.id]=true;u.bal=r6((u.bal||0)+C.taskReward);ok=true;return u;
+  });
+  if(ok){toast("+$"+C.taskReward+" ✓");await checkActivation()}
+}
+
+/* ---------- فعال شدن و زنجیرهٔ دعوت ---------- */
+async function checkActivation(){
+  if(!U||U.active)return;
+  if((U.ads||0)<C.needAds||Object.keys(U.tasks||{}).length<C.needTasks)return;
+  let first=false;
+  await runTransaction(uref,u=>{first=false;if(!u)return u;if(u.active)return;u.active=true;u.activeAt=now();first=true;return u});
+  if(!first)return;
+  if(U.refBy)await set(ref(db,`refs/${U.refBy}/${uid}/active`),true);
+  let cur=U.refBy;
+  for(let lv=0;lv<C.refRewards.length&&cur;lv++){
+    await set(push(ref(db,"pending/"+cur)),{from:uid,level:lv+1,amount:C.refRewards[lv],release:now()+C.holdHours*3600000});
+    const s=await get(ref(db,`users/${cur}/refBy`));cur=s.exists()?s.val():null;
+  }
+}
+async function processPending(){
+  if(!U||!U.active)return;
+  try{
+    const s=await get(ref(db,"pending/"+uid));if(!s.exists())return;
+    for(const [id,p] of Object.entries(s.val())){
+      if(!p||p.release>now())continue;
+      let had=false;
+      await runTransaction(ref(db,`pending/${uid}/${id}`),v=>{had=!!v;return null});
+      if(had)await addBal(p.amount,u=>({refEarn:r6((u.refEarn||0)+p.amount)}));
+    }
+  }catch(e){}
+}
+
+/* ---------- دعوت ---------- */
+const link=()=>`https://t.me/${C.bot}/${C.app}?startapp=${uid}`;
+async function copy(){
+  const v=link();
+  try{await navigator.clipboard.writeText(v)}catch(e){const i=$("invLink");i.select();document.execCommand("copy")}
+  toast(t("copied"));
+}
+function share(){
+  const u="https://t.me/share/url?url="+encodeURIComponent(link())+"&text="+encodeURIComponent("Lumina Rewards ✦");
+  try{tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u,"_blank")}catch(e){window.open(u,"_blank")}
+}
+
+/* ---------- برداشت ---------- */
+async function withdraw(){
+  const amt=r6($("amt").value),addr=$("adr").value.trim();
+  const fa=Object.values(REFS).filter(x=>x&&x.active).length;
+  if(!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(addr))return toast(t("eAdr"),1);
+  if(!(amt>=C.minWithdraw)||amt>(U.bal||0))return toast(t("eLow"),1);
+  if(fa<C.needFriends)return toast(t("eFr"),1);
+  if(Object.values(WD).some(x=>x.status===0))return toast(t("eOpen"),1);
+  $("wBtn").disabled=true;
+  try{
+    let ok=false;
+    await runTransaction(uref,u=>{ok=false;if(!u)return u;if((u.bal||0)<amt)return;u.bal=r6(u.bal-amt);ok=true;return u});
+    if(!ok)return toast(t("eLow"),1);
+    try{
+      const id=push(ref(db,"wd/"+uid)).key;
+      await set(ref(db,`wd/${uid}/${id}`),{amt,addr,status:0,at:now(),user:tu?.username||tu?.first_name||""});
+    }catch(e){await addBal(amt);throw e}
+    $("amt").value="";$("adr").value="";toast(t("ok"));
+  }catch(e){toast(t("err"),1)}
+  finally{$("wBtn").disabled=false}
+}
+
+/* ---------- شروع برنامه ---------- */
+async function boot(){
+  if(C.firebase.apiKey.startsWith("PASTE")){$("bootMsg").textContent=t("cfg");return}
+  try{
+    db=getDatabase(initializeApp(C.firebase));
+    uid=tu?String(tu.id):"demo";uref=ref(db,"users/"+uid);
+    off=(await get(ref(db,".info/serverTimeOffset"))).val()||0;
+    const snap=await get(uref); // اگر خطا بدهد، چیزی بازنویسی نمی‌شود
+    if(!snap.exists()){
+      const sp=tg?.initDataUnsafe?.start_param;
+      const by=(sp&&/^\d+$/.test(sp)&&sp!==uid)?sp:null;
+      await set(uref,{bal:0,ads:0,adsToday:0,adsDay:day(),tasks:{},active:false,refBy:by,refEarn:0,name:tu?.first_name||"",username:tu?.username||"",created:now()});
+      if(by)await set(ref(db,`refs/${by}/${uid}`),{active:false});
+    }
+    onValue(uref,s=>{U=s.val();render()});
+    onValue(ref(db,"refs/"+uid),s=>{REFS=s.val()||{};render()});
+    onValue(ref(db,"wd/"+uid),s=>{WD=s.val()||{};render()});
+    U=(await get(uref)).val();
+    if(C.gigapubId){const s=document.createElement("script");s.src="https://ad.gigapub.tech/script?id="+encodeURIComponent(C.gigapubId);document.head.append(s)}
+    const sel=$("lang");Object.entries(NAMES).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;sel.append(o)});
+    sel.value=lang;
+    sel.onchange=()=>{lang=sel.value;try{localStorage.setItem("lr_lang",lang)}catch(e){}applyLang()};
+    $("invLink").value=link();
+    document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+      document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.tab));
+    });
+    $("adBtn").onclick=showAd;$("copyBtn").onclick=copy;$("shareBtn").onclick=share;$("wBtn").onclick=withdraw;
+    applyLang();
+    $("boot").hidden=true;$("app").hidden=false;
+    checkActivation();processPending();setInterval(processPending,60000);
+  }catch(e){console.error(e);$("bootMsg").textContent=t("err")}
+}
+boot();
+</script>
+</body>
+</html>
