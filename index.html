@@ -380,7 +380,7 @@ async function boot(){
   try{
     db=getDatabase(initializeApp(C.firebase));
     uid=tu?String(tu.id):"demo";uref=ref(db,"users/"+uid);
-    off=(await get(ref(db,".info/serverTimeOffset"))).val()||0;
+    onValue(ref(db,".info/serverTimeOffset"),s=>{off=s.val()||0});
     const snap=await get(uref); // اگر خطا بدهد، چیزی بازنویسی نمی‌شود
     if(!snap.exists()){
       const sp=tg?.initDataUnsafe?.start_param;
@@ -405,7 +405,7 @@ async function boot(){
     applyLang();
     $("boot").hidden=true;$("app").hidden=false;
     checkActivation();processPending();setInterval(processPending,60000);
-  }catch(e){console.error(e);$("bootMsg").textContent=t("err")}
+  }catch(e){console.error(e);$("bootMsg").textContent=t("err")+" ["+(e.code||e.message)+"]"}
 }
 boot();
 </script>
