@@ -387,16 +387,16 @@ async function withdraw(){
 async function boot(){
   if(C.firebase.apiKey.startsWith("PASTE")){$("bootMsg").textContent=t("cfg");return}
   try{
-    bm("1/3 Connecting… [v4]");
+    bm("1/3 Connecting… [v6]");
     db=getDatabase(initializeApp(C.firebase));
     uid=tu?String(tu.id):"demo";uref=ref(db,"users/"+uid);
     onValue(ref(db,".info/serverTimeOffset"),s=>{off=s.val()||0});
     const snap=await withTO(get(uref),"read profile"); // اگر خطا بدهد، چیزی بازنویسی نمی‌شود
-    bm("2/3 Loading profile…");
+    bm("2/3 Loading profile… [v6]");
     if(!snap.exists()){
       const sp=tg?.initDataUnsafe?.start_param;
       const by=(sp&&/^\d+$/.test(sp)&&sp!==uid)?sp:null;
-      bm("3/3 Creating profile…");
+      bm("3/3 Creating profile… [v6]");
       await withTO(set(uref,{bal:0,ads:0,adsToday:0,adsDay:day(),tasks:{},active:false,refBy:by,refEarn:0,name:tu?.first_name||"",username:tu?.username||"",created:now()}),"create profile (check Rules write access)");
       if(by)await withTO(set(ref(db,`refs/${by}/${uid}`),{active:false}),"referral link");
     }
