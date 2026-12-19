@@ -168,6 +168,20 @@ header{padding:14px 16px 6px}
 .ainfo .cta{width:100%;margin:12px 0 0;padding:13px;font-size:15px}
 .sech .all{margin-inline-start:auto;background:none;border:0;color:var(--sub);font-size:24px;line-height:1;cursor:pointer}
 html[dir=rtl] .sech .all{transform:scaleX(-1)}
+
+.ov{position:fixed;inset:0;background:rgba(3,2,15,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fo .2s}
+.sh{width:100%;max-width:460px;background:rgba(22,18,62,.98);border:1px solid var(--gb);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));animation:su .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes su{from{transform:translateY(100%)}}@keyframes fo{from{opacity:0}}
+.grab{display:block;width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+.shh{display:flex;align-items:center;gap:12px;margin-bottom:14px}.shh h3{font-size:19px;font-weight:800}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lo{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;border:1px solid var(--gb);background:var(--glass);cursor:pointer;text-align:start;min-width:0;color:var(--tx)}
+.lo b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo small{color:var(--sub)}
+.lo .fl2{font-size:30px;line-height:1}
+.lo .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--gb);flex:none}
+.lo.on{background:rgba(139,92,255,.2);border-color:var(--vio);box-shadow:0 0 0 1px var(--vio)}
+.lo.on .rd{border-color:var(--lum);background:radial-gradient(circle,var(--lum) 45%,transparent 50%)}
 </style>
 </head>
 <body>
@@ -179,7 +193,7 @@ html[dir=rtl] .sech .all{transform:scaleX(-1)}
     <div class="who"><div class="hav" id="hAv">?</div><div><small data-i="hello"></small><b id="hName"></b></div></div>
     <div class="hb">
       <button class="ib" id="supBtn" type="button" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/></svg></button>
-      <div class="ib"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 3 6 6 7M12 5c-.5 3-3 6-7 8"/><path d="M12 20l4.5-10 4.5 10M13.5 17h6"/></svg><select id="lang" aria-label="Language"></select></div>
+      <button class="ib" id="langBtn" type="button" aria-label="Language"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 3 6 6 7M12 5c-.5 3-3 6-7 8"/><path d="M12 20l4.5-10 4.5 10M13.5 17h6"/></svg></button>
     </div>
   </header>
   <main>
@@ -277,6 +291,13 @@ html[dir=rtl] .sech .all{transform:scaleX(-1)}
     <button data-tab="w" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg><i data-i="w" style="font-style:normal"></i></button>
   </nav>
 </div>
+<div id="sheet" class="ov" hidden>
+  <div class="sh">
+    <i class="grab"></i>
+    <div class="shh"><h3 data-i="chl"></h3><button class="ib" id="shX" type="button" aria-label="Close" style="margin-inline-start:auto"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="lg" id="lg"></div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -326,18 +347,20 @@ id:{h:"Beranda",t:"Tugas",f:"Teman",w:"Dompet",bal:"Saldo (USDT)",watch:"Tonton 
 tr:{h:"Ana Sayfa",t:"Görevler",f:"Arkadaşlar",w:"Cüzdan",bal:"Bakiye (USDT)",watch:"Reklam izle",per:"reklam başına",today:"Bugün",noad:"Reklam yok. Daha sonra tekrar deneyin.",got:"Kazanıldı",lim:"Günlük sınıra ulaşıldı",tk:"Görevler",tkd:"Bağlantıyı açın, sonra Kontrol Et'e dokunun.",join:"Aç",chk:"Kontrol Et",done:"Tamam",wait:"Önce görevi tamamlayın.",inv:"Arkadaşlarını davet et",invd:"Arkadaşın {a} reklam ve {k} görevden sonra aktif olur. O zaman 3 seviyeye kadar kazanırsın.",copy:"Bağlantıyı kopyala",copied:"Kopyalandı",share:"Paylaş",act:"Aktif arkadaşlar",all:"Davetliler",refe:"Davet kazancı",wd:"Çekim",wmin:"Minimum ${m} · aktif arkadaş: {f}",amt:"Tutar (USDT)",adr:"USDT BEP20 adresi",sub:"Çekim talep et",hist:"Geçmiş",none:"Henüz yok",s0:"Beklemede",s1:"Ödendi",s2:"Reddedildi",eAdr:"Geçersiz BEP20 adresi",eLow:"Tutar minimumun altında veya bakiyenin üstünde",eFr:"Daha fazla aktif arkadaş gerekli",eOpen:"Bekleyen bir talebiniz var",ok:"Talep gönderildi",stat:"Toplam reklam",steps:"Aktivasyon: {a} reklam + {k} görev",cfg:"Uygulama yapılandırılmamış",err:"Bağlantı hatası. Uygulamayı yeniden açın."}
 };
 const NAMES={en:"English",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ar:"العربية",fa:"فارسی",hi:"हिन्दी",id:"Bahasa Indonesia",tr:"Türkçe"};
+const FLAGS={en:"🇬🇧",es:"🇪🇸",fr:"🇫🇷",pt:"🇵🇹",ru:"🇷🇺",ar:"🇸🇦",fa:"🇮🇷",hi:"🇮🇳",id:"🇮🇩",tr:"🇹🇷"};
+const ENG={en:"English",es:"Spanish",fr:"French",pt:"Portuguese",ru:"Russian",ar:"Arabic",fa:"Persian",hi:"Hindi",id:"Indonesian",tr:"Turkish"};
 
 const X={
-en:{hello:"Hello",max:"Max",paste:"Paste",avl:"Available",meth:"Payment method",yf:"Your friends",nof:"No friends yet",nofd:"Invite friends and earn when they become active.",a1:"Active",a0:"Not active yet"},
-es:{hello:"Hola",max:"Máx.",paste:"Pegar",avl:"Disponible",meth:"Método de pago",yf:"Tus amigos",nof:"Aún no hay amigos",nofd:"Invita amigos y gana cuando se activen.",a1:"Activo",a0:"Aún no activo"},
-fr:{hello:"Bonjour",max:"Max",paste:"Coller",avl:"Disponible",meth:"Moyen de paiement",yf:"Vos amis",nof:"Pas encore d'amis",nofd:"Invitez des amis et gagnez quand ils deviennent actifs.",a1:"Actif",a0:"Pas encore actif"},
-pt:{hello:"Olá",max:"Máx.",paste:"Colar",avl:"Disponível",meth:"Método de pagamento",yf:"Seus amigos",nof:"Nenhum amigo ainda",nofd:"Convide amigos e ganhe quando eles ficarem ativos.",a1:"Ativo",a0:"Ainda não ativo"},
-ru:{hello:"Привет",max:"Макс.",paste:"Вставить",avl:"Доступно",meth:"Способ оплаты",yf:"Ваши друзья",nof:"Друзей пока нет",nofd:"Приглашайте друзей и получайте награду, когда они станут активными.",a1:"Активен",a0:"Пока не активен"},
-ar:{hello:"مرحبًا",max:"الأقصى",paste:"لصق",avl:"المتاح",meth:"طريقة الدفع",yf:"أصدقاؤك",nof:"لا يوجد أصدقاء بعد",nofd:"ادعُ أصدقاءك واربح عندما يصبحون نشطين.",a1:"نشط",a0:"غير نشط بعد"},
-fa:{hello:"سلام",max:"حداکثر",paste:"پیست",avl:"موجودی قابل استفاده",meth:"روش پرداخت",yf:"دوستان شما",nof:"هنوز دوستی نداری",nofd:"دوستانت را دعوت کن و با فعال شدنشان پاداش بگیر.",a1:"فعال",a0:"هنوز فعال نشده"},
-hi:{hello:"नमस्ते",max:"अधिकतम",paste:"पेस्ट",avl:"उपलब्ध",meth:"भुगतान विधि",yf:"आपके दोस्त",nof:"अभी कोई दोस्त नहीं",nofd:"दोस्तों को आमंत्रित करें और उनके सक्रिय होने पर कमाएँ।",a1:"सक्रिय",a0:"अभी सक्रिय नहीं"},
-id:{hello:"Halo",max:"Maks",paste:"Tempel",avl:"Tersedia",meth:"Metode pembayaran",yf:"Teman kamu",nof:"Belum ada teman",nofd:"Undang teman dan dapatkan hadiah saat mereka aktif.",a1:"Aktif",a0:"Belum aktif"},
-tr:{hello:"Merhaba",max:"Maks",paste:"Yapıştır",avl:"Kullanılabilir",meth:"Ödeme yöntemi",yf:"Arkadaşların",nof:"Henüz arkadaş yok",nofd:"Arkadaşlarını davet et, aktif olunca kazan.",a1:"Aktif",a0:"Henüz aktif değil"}};
+en:{chl:"Choose your language",hello:"Hello",max:"Max",paste:"Paste",avl:"Available",meth:"Payment method",yf:"Your friends",nof:"No friends yet",nofd:"Invite friends and earn when they become active.",a1:"Active",a0:"Not active yet"},
+es:{chl:"Elige tu idioma",hello:"Hola",max:"Máx.",paste:"Pegar",avl:"Disponible",meth:"Método de pago",yf:"Tus amigos",nof:"Aún no hay amigos",nofd:"Invita amigos y gana cuando se activen.",a1:"Activo",a0:"Aún no activo"},
+fr:{chl:"Choisis ta langue",hello:"Bonjour",max:"Max",paste:"Coller",avl:"Disponible",meth:"Moyen de paiement",yf:"Vos amis",nof:"Pas encore d'amis",nofd:"Invitez des amis et gagnez quand ils deviennent actifs.",a1:"Actif",a0:"Pas encore actif"},
+pt:{chl:"Escolha seu idioma",hello:"Olá",max:"Máx.",paste:"Colar",avl:"Disponível",meth:"Método de pagamento",yf:"Seus amigos",nof:"Nenhum amigo ainda",nofd:"Convide amigos e ganhe quando eles ficarem ativos.",a1:"Ativo",a0:"Ainda não ativo"},
+ru:{chl:"Выберите язык",hello:"Привет",max:"Макс.",paste:"Вставить",avl:"Доступно",meth:"Способ оплаты",yf:"Ваши друзья",nof:"Друзей пока нет",nofd:"Приглашайте друзей и получайте награду, когда они станут активными.",a1:"Активен",a0:"Пока не активен"},
+ar:{chl:"اختر لغتك",hello:"مرحبًا",max:"الأقصى",paste:"لصق",avl:"المتاح",meth:"طريقة الدفع",yf:"أصدقاؤك",nof:"لا يوجد أصدقاء بعد",nofd:"ادعُ أصدقاءك واربح عندما يصبحون نشطين.",a1:"نشط",a0:"غير نشط بعد"},
+fa:{chl:"زبان مورد نظرت را انتخاب کن",hello:"سلام",max:"حداکثر",paste:"پیست",avl:"موجودی قابل استفاده",meth:"روش پرداخت",yf:"دوستان شما",nof:"هنوز دوستی نداری",nofd:"دوستانت را دعوت کن و با فعال شدنشان پاداش بگیر.",a1:"فعال",a0:"هنوز فعال نشده"},
+hi:{chl:"अपनी भाषा चुनें",hello:"नमस्ते",max:"अधिकतम",paste:"पेस्ट",avl:"उपलब्ध",meth:"भुगतान विधि",yf:"आपके दोस्त",nof:"अभी कोई दोस्त नहीं",nofd:"दोस्तों को आमंत्रित करें और उनके सक्रिय होने पर कमाएँ।",a1:"सक्रिय",a0:"अभी सक्रिय नहीं"},
+id:{chl:"Pilih bahasa kamu",hello:"Halo",max:"Maks",paste:"Tempel",avl:"Tersedia",meth:"Metode pembayaran",yf:"Teman kamu",nof:"Belum ada teman",nofd:"Undang teman dan dapatkan hadiah saat mereka aktif.",a1:"Aktif",a0:"Belum aktif"},
+tr:{chl:"Dilini seç",hello:"Merhaba",max:"Maks",paste:"Yapıştır",avl:"Kullanılabilir",meth:"Ödeme yöntemi",yf:"Arkadaşların",nof:"Henüz arkadaş yok",nofd:"Arkadaşlarını davet et, aktif olunca kazan.",a1:"Aktif",a0:"Henüz aktif değil"}};
 for(const k in X)Object.assign(L[k],X[k]);
 function emptyState(el,a,b){el.innerHTML='<div class="empty"><div class="eic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></div><b></b><p></p></div>';el.querySelector("b").textContent=a;el.querySelector("p").textContent=b}
 const $=id=>document.getElementById(id);
@@ -582,9 +605,19 @@ async function boot(){
     onValue(ref(db,"wd/"+uid),s=>{WD=s.val()||{};render()});
     await withTO(ready,"first data");
     if(C.gigapubId){const s=document.createElement("script");s.src="https://ad.gigapub.tech/script?id="+encodeURIComponent(C.gigapubId);document.head.append(s)}
-    const sel=$("lang");Object.entries(NAMES).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;sel.append(o)});
-    sel.value=lang;
-    sel.onchange=()=>{lang=sel.value;try{localStorage.setItem("lr_lang",lang)}catch(e){}applyLang()};
+    const sheet=$("sheet"),lg=$("lg");
+    const buildLang=()=>{lg.innerHTML="";Object.keys(NAMES).forEach(k=>{
+      const b=document.createElement("button");b.type="button";b.className="lo"+(k===lang?" on":"");
+      const f=document.createElement("span");f.className="fl2";f.textContent=FLAGS[k];
+      const g=document.createElement("div");g.className="grow";
+      const n=document.createElement("b");n.textContent=NAMES[k];const e=document.createElement("small");e.textContent=ENG[k];g.append(n,e);
+      const r=document.createElement("i");r.className="rd";
+      b.append(f,g,r);
+      b.onclick=()=>{lang=k;try{localStorage.setItem("lr_lang",k)}catch(x){}hap();applyLang();buildLang();setTimeout(()=>{sheet.hidden=true},200)};
+      lg.append(b)})};
+    $("langBtn").onclick=()=>{buildLang();sheet.hidden=false;hap()};
+    $("shX").onclick=()=>{sheet.hidden=true};
+    sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true};
     $("invLink").value=link();
     const nm=tu?.first_name||"Guest",av=$("hAv");$("hName").textContent=nm;av.textContent=nm.charAt(0).toUpperCase();
     if(tu?.photo_url){const im=new Image();im.alt="";im.onload=()=>{av.textContent="";av.append(im)};im.src=tu.photo_url}
