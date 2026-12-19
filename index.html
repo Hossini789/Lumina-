@@ -368,8 +368,7 @@ const withTO=(p,l,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r
 const tg=window.Telegram?.WebApp;
 try{tg?.ready();tg?.expand();tg?.setHeaderColor?.("#0c0b1d");tg?.setBackgroundColor?.("#0c0b1d")}catch(e){}
 let lang="en";
-try{lang=localStorage.getItem("lr_lang")||""}catch(e){}
-if(!L[lang]){const c=(tg?.initDataUnsafe?.user?.language_code||"en").slice(0,2);lang=L[c]?c:"en"}
+try{const sv=localStorage.getItem("lr_lang");if(sv&&L[sv])lang=sv}catch(e){}
 const fmt=(s,o)=>Object.entries(o||{}).reduce((r,[k,v])=>r.split("{"+k+"}").join(v),s);
 const t=(k,o)=>fmt((L[lang]&&L[lang][k])||L.en[k]||k,o);
 const toast=(m,bad)=>{const e=$("toast");e.textContent=m;e.className="show"+(bad?" bad":"");clearTimeout(toast.i);toast.i=setTimeout(()=>e.className="",2800)};
@@ -604,6 +603,7 @@ async function boot(){
     onValue(ref(db,"refs/"+uid),s=>{REFS=s.val()||{};render()});
     onValue(ref(db,"wd/"+uid),s=>{WD=s.val()||{};render()});
     await withTO(ready,"first data");
+    if(U&&L[U.lang])lang=U.lang;
     if(C.gigapubId){const s=document.createElement("script");s.src="https://ad.gigapub.tech/script?id="+encodeURIComponent(C.gigapubId);document.head.append(s)}
     const sheet=$("sheet"),lg=$("lg");
     const buildLang=()=>{lg.innerHTML="";Object.keys(NAMES).forEach(k=>{
@@ -613,7 +613,7 @@ async function boot(){
       const n=document.createElement("b");n.textContent=NAMES[k];const e=document.createElement("small");e.textContent=ENG[k];g.append(n,e);
       const r=document.createElement("i");r.className="rd";
       b.append(f,g,r);
-      b.onclick=()=>{lang=k;try{localStorage.setItem("lr_lang",k)}catch(x){}hap();applyLang();buildLang();setTimeout(()=>{sheet.hidden=true},200)};
+      b.onclick=()=>{lang=k;try{localStorage.setItem("lr_lang",k)}catch(x){}set(ref(db,"users/"+uid+"/lang"),k).catch(()=>{});hap();applyLang();buildLang();setTimeout(()=>{sheet.hidden=true},200)};
       lg.append(b)})};
     $("langBtn").onclick=()=>{buildLang();sheet.hidden=false;hap()};
     $("shX").onclick=()=>{sheet.hidden=true};
