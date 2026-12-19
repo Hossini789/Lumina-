@@ -204,6 +204,15 @@ html[dir=rtl] .sech .all{transform:scaleX(-1)}
 
 body{zoom:.9}
 .btn.full:disabled{filter:grayscale(.8);cursor:not-allowed}
+
+.actc{margin-top:14px}
+.acth{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.acti{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--vio),var(--cy));box-shadow:0 6px 18px rgba(139,92,255,.45)}
+.acti svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acth b{display:block;font-size:15px}
+.acth small{display:block;color:var(--sub);font-size:12px;line-height:1.35;margin-top:2px}
+.bdg2{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;background:rgba(255,95,126,.18);color:var(--bad)}
+.bdg2.on{background:rgba(61,242,176,.2);color:var(--ok)}
 </style>
 </head>
 <body>
@@ -282,10 +291,13 @@ body{zoom:.9}
       </div>
       <div class="sech"><h3 data-i="yf"></h3><em id="fCnt">0</em></div>
       <div class="card" id="fList" style="margin-top:8px"></div>
-      <div class="card">
-        <p class="sub" id="stepsT"></p>
-        <div class="lbl" style="margin-top:10px"><span>▶</span><b id="pAdsT">0/50</b></div><div class="bar"><i id="pAds"></i></div>
-        <div class="lbl"><span>✓</span><b id="pTkT">0/2</b></div><div class="bar" style="margin-bottom:0"><i id="pTk"></i></div>
+      <div class="card actc">
+        <div class="acth">
+          <div class="acti"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 9.5"/></svg></div>
+          <div class="grow"><b id="stepsT"></b><small data-i="actd"></small></div>
+          <span class="bdg2" id="actS"></span>
+        </div>
+        <div id="act"></div>
       </div>
     </section>
 
@@ -374,16 +386,16 @@ const FLAGS={en:"🇬🇧",es:"🇪🇸",fr:"🇫🇷",pt:"🇵🇹",ru:"🇷�
 const ENG={en:"English",es:"Spanish",fr:"French",pt:"Portuguese",ru:"Russian",ar:"Arabic",fa:"Persian",hi:"Hindi",id:"Indonesian",tr:"Turkish"};
 
 const X={
-en:{prog:"Progress",earn:"Earn",rq:"Withdrawal requirements",rqd:"Complete the steps below to unlock your withdrawal.",rb:"Minimum ${m} balance",rf:"Invite {f} active friends",rt:"Complete all tasks",ra:"Watch {a} ads",eReq:"Complete all requirements first",chl:"Choose your language",hello:"Hello",max:"Max",paste:"Paste",avl:"Available",meth:"Payment method",yf:"Your friends",nof:"No friends yet",nofd:"Invite friends and earn when they become active.",a1:"Active",a0:"Not active yet"},
-es:{prog:"Progreso",earn:"Gana",rq:"Requisitos de retiro",rqd:"Completa los pasos para desbloquear tu retiro.",rb:"Saldo mínimo de ${m}",rf:"Invita a {f} amigos activos",rt:"Completa todas las tareas",ra:"Mira {a} anuncios",eReq:"Completa primero todos los requisitos",chl:"Elige tu idioma",hello:"Hola",max:"Máx.",paste:"Pegar",avl:"Disponible",meth:"Método de pago",yf:"Tus amigos",nof:"Aún no hay amigos",nofd:"Invita amigos y gana cuando se activen.",a1:"Activo",a0:"Aún no activo"},
-fr:{prog:"Progression",earn:"Gagnez",rq:"Conditions de retrait",rqd:"Terminez les étapes pour débloquer votre retrait.",rb:"Solde minimum de ${m}",rf:"Invitez {f} amis actifs",rt:"Terminez toutes les tâches",ra:"Regardez {a} pubs",eReq:"Remplissez d'abord toutes les conditions",chl:"Choisis ta langue",hello:"Bonjour",max:"Max",paste:"Coller",avl:"Disponible",meth:"Moyen de paiement",yf:"Vos amis",nof:"Pas encore d'amis",nofd:"Invitez des amis et gagnez quand ils deviennent actifs.",a1:"Actif",a0:"Pas encore actif"},
-pt:{prog:"Progresso",earn:"Ganhe",rq:"Requisitos de saque",rqd:"Conclua as etapas para liberar seu saque.",rb:"Saldo mínimo de ${m}",rf:"Convide {f} amigos ativos",rt:"Conclua todas as tarefas",ra:"Assista a {a} anúncios",eReq:"Cumpra todos os requisitos primeiro",chl:"Escolha seu idioma",hello:"Olá",max:"Máx.",paste:"Colar",avl:"Disponível",meth:"Método de pagamento",yf:"Seus amigos",nof:"Nenhum amigo ainda",nofd:"Convide amigos e ganhe quando eles ficarem ativos.",a1:"Ativo",a0:"Ainda não ativo"},
-ru:{prog:"Прогресс",earn:"Награда",rq:"Условия вывода",rqd:"Выполните шаги ниже, чтобы открыть вывод.",rb:"Минимальный баланс ${m}",rf:"Пригласите активных друзей: {f}",rt:"Выполните все задания",ra:"Посмотрите рекламу: {a}",eReq:"Сначала выполните все условия",chl:"Выберите язык",hello:"Привет",max:"Макс.",paste:"Вставить",avl:"Доступно",meth:"Способ оплаты",yf:"Ваши друзья",nof:"Друзей пока нет",nofd:"Приглашайте друзей и получайте награду, когда они станут активными.",a1:"Активен",a0:"Пока не активен"},
-ar:{prog:"التقدم",earn:"اربح",rq:"شروط السحب",rqd:"أكمل الخطوات التالية لفتح السحب.",rb:"الحد الأدنى للرصيد ${m}",rf:"ادعُ {f} أصدقاء نشطين",rt:"أكمل جميع المهام",ra:"شاهد {a} إعلانًا",eReq:"أكمل جميع الشروط أولًا",chl:"اختر لغتك",hello:"مرحبًا",max:"الأقصى",paste:"لصق",avl:"المتاح",meth:"طريقة الدفع",yf:"أصدقاؤك",nof:"لا يوجد أصدقاء بعد",nofd:"ادعُ أصدقاءك واربح عندما يصبحون نشطين.",a1:"نشط",a0:"غير نشط بعد"},
-fa:{prog:"پیشرفت",earn:"دریافت",rq:"شرایط برداشت",rqd:"مراحل زیر را کامل کن تا برداشت باز شود.",rb:"حداقل موجودی ${m}",rf:"{f} دوست فعال دعوت کن",rt:"همهٔ وظایف را انجام بده",ra:"{a} تبلیغ ببین",eReq:"اول همهٔ شرایط را کامل کن",chl:"زبان مورد نظرت را انتخاب کن",hello:"سلام",max:"حداکثر",paste:"پیست",avl:"موجودی قابل استفاده",meth:"روش پرداخت",yf:"دوستان شما",nof:"هنوز دوستی نداری",nofd:"دوستانت را دعوت کن و با فعال شدنشان پاداش بگیر.",a1:"فعال",a0:"هنوز فعال نشده"},
-hi:{prog:"प्रगति",earn:"कमाएँ",rq:"निकासी की शर्तें",rqd:"निकासी खोलने के लिए नीचे के चरण पूरे करें।",rb:"न्यूनतम ${m} बैलेंस",rf:"{f} सक्रिय दोस्तों को आमंत्रित करें",rt:"सभी कार्य पूरे करें",ra:"{a} विज्ञापन देखें",eReq:"पहले सभी शर्तें पूरी करें",chl:"अपनी भाषा चुनें",hello:"नमस्ते",max:"अधिकतम",paste:"पेस्ट",avl:"उपलब्ध",meth:"भुगतान विधि",yf:"आपके दोस्त",nof:"अभी कोई दोस्त नहीं",nofd:"दोस्तों को आमंत्रित करें और उनके सक्रिय होने पर कमाएँ।",a1:"सक्रिय",a0:"अभी सक्रिय नहीं"},
-id:{prog:"Kemajuan",earn:"Dapatkan",rq:"Syarat penarikan",rqd:"Selesaikan langkah di bawah untuk membuka penarikan.",rb:"Saldo minimum ${m}",rf:"Undang {f} teman aktif",rt:"Selesaikan semua tugas",ra:"Tonton {a} iklan",eReq:"Penuhi semua syarat dulu",chl:"Pilih bahasa kamu",hello:"Halo",max:"Maks",paste:"Tempel",avl:"Tersedia",meth:"Metode pembayaran",yf:"Teman kamu",nof:"Belum ada teman",nofd:"Undang teman dan dapatkan hadiah saat mereka aktif.",a1:"Aktif",a0:"Belum aktif"},
-tr:{prog:"İlerleme",earn:"Kazan",rq:"Çekim şartları",rqd:"Çekimi açmak için aşağıdaki adımları tamamla.",rb:"Minimum ${m} bakiye",rf:"{f} aktif arkadaş davet et",rt:"Tüm görevleri tamamla",ra:"{a} reklam izle",eReq:"Önce tüm şartları tamamla",chl:"Dilini seç",hello:"Merhaba",max:"Maks",paste:"Yapıştır",avl:"Kullanılabilir",meth:"Ödeme yöntemi",yf:"Arkadaşların",nof:"Henüz arkadaş yok",nofd:"Arkadaşlarını davet et, aktif olunca kazan.",a1:"Aktif",a0:"Henüz aktif değil"}};
+en:{actd:"Activate your account so your inviter earns and you receive your friends' rewards.",prog:"Progress",earn:"Earn",rq:"Withdrawal requirements",rqd:"Complete the steps below to unlock your withdrawal.",rb:"Minimum ${m} balance",rf:"Invite {f} active friends",rt:"Complete all tasks",ra:"Watch {a} ads",eReq:"Complete all requirements first",chl:"Choose your language",hello:"Hello",max:"Max",paste:"Paste",avl:"Available",meth:"Payment method",yf:"Your friends",nof:"No friends yet",nofd:"Invite friends and earn when they become active.",a1:"Active",a0:"Not active yet"},
+es:{actd:"Activa tu cuenta para que quien te invitó gane y tú recibas las recompensas de tus amigos.",prog:"Progreso",earn:"Gana",rq:"Requisitos de retiro",rqd:"Completa los pasos para desbloquear tu retiro.",rb:"Saldo mínimo de ${m}",rf:"Invita a {f} amigos activos",rt:"Completa todas las tareas",ra:"Mira {a} anuncios",eReq:"Completa primero todos los requisitos",chl:"Elige tu idioma",hello:"Hola",max:"Máx.",paste:"Pegar",avl:"Disponible",meth:"Método de pago",yf:"Tus amigos",nof:"Aún no hay amigos",nofd:"Invita amigos y gana cuando se activen.",a1:"Activo",a0:"Aún no activo"},
+fr:{actd:"Activez votre compte pour que votre parrain gagne et que vous receviez les gains de vos amis.",prog:"Progression",earn:"Gagnez",rq:"Conditions de retrait",rqd:"Terminez les étapes pour débloquer votre retrait.",rb:"Solde minimum de ${m}",rf:"Invitez {f} amis actifs",rt:"Terminez toutes les tâches",ra:"Regardez {a} pubs",eReq:"Remplissez d'abord toutes les conditions",chl:"Choisis ta langue",hello:"Bonjour",max:"Max",paste:"Coller",avl:"Disponible",meth:"Moyen de paiement",yf:"Vos amis",nof:"Pas encore d'amis",nofd:"Invitez des amis et gagnez quand ils deviennent actifs.",a1:"Actif",a0:"Pas encore actif"},
+pt:{actd:"Ative sua conta para quem te convidou ganhar e você receber as recompensas dos seus amigos.",prog:"Progresso",earn:"Ganhe",rq:"Requisitos de saque",rqd:"Conclua as etapas para liberar seu saque.",rb:"Saldo mínimo de ${m}",rf:"Convide {f} amigos ativos",rt:"Conclua todas as tarefas",ra:"Assista a {a} anúncios",eReq:"Cumpra todos os requisitos primeiro",chl:"Escolha seu idioma",hello:"Olá",max:"Máx.",paste:"Colar",avl:"Disponível",meth:"Método de pagamento",yf:"Seus amigos",nof:"Nenhum amigo ainda",nofd:"Convide amigos e ganhe quando eles ficarem ativos.",a1:"Ativo",a0:"Ainda não ativo"},
+ru:{actd:"Активируйте аккаунт, чтобы пригласивший получил награду, а вы — награды от друзей.",prog:"Прогресс",earn:"Награда",rq:"Условия вывода",rqd:"Выполните шаги ниже, чтобы открыть вывод.",rb:"Минимальный баланс ${m}",rf:"Пригласите активных друзей: {f}",rt:"Выполните все задания",ra:"Посмотрите рекламу: {a}",eReq:"Сначала выполните все условия",chl:"Выберите язык",hello:"Привет",max:"Макс.",paste:"Вставить",avl:"Доступно",meth:"Способ оплаты",yf:"Ваши друзья",nof:"Друзей пока нет",nofd:"Приглашайте друзей и получайте награду, когда они станут активными.",a1:"Активен",a0:"Пока не активен"},
+ar:{actd:"فعّل حسابك ليربح من دعاك وتحصل أنت على مكافآت أصدقائك.",prog:"التقدم",earn:"اربح",rq:"شروط السحب",rqd:"أكمل الخطوات التالية لفتح السحب.",rb:"الحد الأدنى للرصيد ${m}",rf:"ادعُ {f} أصدقاء نشطين",rt:"أكمل جميع المهام",ra:"شاهد {a} إعلانًا",eReq:"أكمل جميع الشروط أولًا",chl:"اختر لغتك",hello:"مرحبًا",max:"الأقصى",paste:"لصق",avl:"المتاح",meth:"طريقة الدفع",yf:"أصدقاؤك",nof:"لا يوجد أصدقاء بعد",nofd:"ادعُ أصدقاءك واربح عندما يصبحون نشطين.",a1:"نشط",a0:"غير نشط بعد"},
+fa:{actd:"حسابت را فعال کن تا دعوت‌کننده‌ات پاداش بگیرد و تو هم پاداش دوستانت را دریافت کنی.",prog:"پیشرفت",earn:"دریافت",rq:"شرایط برداشت",rqd:"مراحل زیر را کامل کن تا برداشت باز شود.",rb:"حداقل موجودی ${m}",rf:"{f} دوست فعال دعوت کن",rt:"همهٔ وظایف را انجام بده",ra:"{a} تبلیغ ببین",eReq:"اول همهٔ شرایط را کامل کن",chl:"زبان مورد نظرت را انتخاب کن",hello:"سلام",max:"حداکثر",paste:"پیست",avl:"موجودی قابل استفاده",meth:"روش پرداخت",yf:"دوستان شما",nof:"هنوز دوستی نداری",nofd:"دوستانت را دعوت کن و با فعال شدنشان پاداش بگیر.",a1:"فعال",a0:"هنوز فعال نشده"},
+hi:{actd:"अपना खाता सक्रिय करें ताकि आमंत्रित करने वाले को इनाम मिले और आपको दोस्तों के इनाम।",prog:"प्रगति",earn:"कमाएँ",rq:"निकासी की शर्तें",rqd:"निकासी खोलने के लिए नीचे के चरण पूरे करें।",rb:"न्यूनतम ${m} बैलेंस",rf:"{f} सक्रिय दोस्तों को आमंत्रित करें",rt:"सभी कार्य पूरे करें",ra:"{a} विज्ञापन देखें",eReq:"पहले सभी शर्तें पूरी करें",chl:"अपनी भाषा चुनें",hello:"नमस्ते",max:"अधिकतम",paste:"पेस्ट",avl:"उपलब्ध",meth:"भुगतान विधि",yf:"आपके दोस्त",nof:"अभी कोई दोस्त नहीं",nofd:"दोस्तों को आमंत्रित करें और उनके सक्रिय होने पर कमाएँ।",a1:"सक्रिय",a0:"अभी सक्रिय नहीं"},
+id:{actd:"Aktifkan akunmu agar pengundangmu dapat hadiah dan kamu menerima hadiah dari temanmu.",prog:"Kemajuan",earn:"Dapatkan",rq:"Syarat penarikan",rqd:"Selesaikan langkah di bawah untuk membuka penarikan.",rb:"Saldo minimum ${m}",rf:"Undang {f} teman aktif",rt:"Selesaikan semua tugas",ra:"Tonton {a} iklan",eReq:"Penuhi semua syarat dulu",chl:"Pilih bahasa kamu",hello:"Halo",max:"Maks",paste:"Tempel",avl:"Tersedia",meth:"Metode pembayaran",yf:"Teman kamu",nof:"Belum ada teman",nofd:"Undang teman dan dapatkan hadiah saat mereka aktif.",a1:"Aktif",a0:"Belum aktif"},
+tr:{actd:"Hesabını etkinleştir; seni davet eden kazansın, sen de arkadaşlarının ödüllerini al.",prog:"İlerleme",earn:"Kazan",rq:"Çekim şartları",rqd:"Çekimi açmak için aşağıdaki adımları tamamla.",rb:"Minimum ${m} bakiye",rf:"{f} aktif arkadaş davet et",rt:"Tüm görevleri tamamla",ra:"{a} reklam izle",eReq:"Önce tüm şartları tamamla",chl:"Dilini seç",hello:"Merhaba",max:"Maks",paste:"Yapıştır",avl:"Kullanılabilir",meth:"Ödeme yöntemi",yf:"Arkadaşların",nof:"Henüz arkadaş yok",nofd:"Arkadaşlarını davet et, aktif olunca kazan.",a1:"Aktif",a0:"Henüz aktif değil"}};
 for(const k in X)Object.assign(L[k],X[k]);
 function emptyState(el,a,b){el.innerHTML='<div class="empty"><div class="eic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></div><b></b><p></p></div>';el.querySelector("b").textContent=a;el.querySelector("p").textContent=b}
 const $=id=>document.getElementById(id);
@@ -444,8 +456,10 @@ function render(){
   $("invD").textContent=t("invd",{a:C.needAds,k:C.needTasks});
   $("rew").innerHTML="";C.refRewards.forEach((v,i)=>{const s=document.createElement("span");s.textContent="L"+(i+1)+" · $"+v;$("rew").append(s)});
   $("stepsT").textContent=t("steps",{a:C.needAds,k:C.needTasks});
-  $("pAdsT").textContent=Math.min(ads,C.needAds)+"/"+C.needAds;$("pAds").style.width=Math.min(ads/C.needAds,1)*100+"%";
-  $("pTkT").textContent=Math.min(nT,C.needTasks)+"/"+C.needTasks;$("pTk").style.width=Math.min(nT/C.needTasks,1)*100+"%";
+  {const on=!!U.active,sb=$("actS");sb.textContent=on?"✓ "+t("a1"):t("a0");sb.className="bdg2"+(on?" on":"");
+   const ac=$("act");ac.innerHTML="";
+   ac.append(rqCard('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',t("ra",{a:C.needAds}),ads>=C.needAds,Math.min(ads,C.needAds)+" / "+C.needAds,ads/C.needAds));
+   ac.append(rqCard('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',t("rt"),nT>=C.needTasks,Math.min(nT,C.needTasks)+" / "+C.needTasks,nT/C.needTasks))}
   // wallet
   $("wAvl").textContent=t("avl")+": $"+(U.bal||0).toFixed(2);
   const rq=$("req");rq.innerHTML="";
@@ -479,6 +493,14 @@ function render(){
 
 /* ---------- افکت‌ها ---------- */
 const ICON_TG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3L2.5 10.5l6.5 2.5 2 6.5 3-4.5 4.5 3.5z"/><path d="M9 13l12.5-10"/></svg>';
+function rqCard(ic,ti,ok,val,p){
+  const r=document.createElement("div");r.className="rq"+(ok?" ok":"");
+  const i=document.createElement("div");i.className="rqi";i.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg>';
+  const g=document.createElement("div");g.className="grow";const b=document.createElement("b");b.textContent=ti;
+  const bar=document.createElement("div");bar.className="bar";const f=document.createElement("i");f.style.width=Math.min(Math.max(p,0),1)*100+"%";bar.append(f);g.append(b,bar);
+  const v=document.createElement("span");v.className="rqv";v.textContent=ok?"✓ "+t("done"):val;
+  r.append(i,g,v);return r;
+}
 function taskCardX(k,done){
   const el=document.createElement("div");el.className="tk"+(done?" done":"");
   const top=document.createElement("div");top.className="tkt";
