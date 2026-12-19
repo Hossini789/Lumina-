@@ -133,6 +133,41 @@ nav button.on::after{content:"";position:absolute;bottom:4px;width:20px;height:3
 .field input.in{flex:1;min-width:0;border:0;background:none;padding:9px;box-shadow:none}
 .field .cur{padding:0 10px;color:var(--sub);font-weight:800}
 .mini{border:0;border-radius:13px;padding:10px 13px;background:rgba(255,255,255,.12);font-weight:700;cursor:pointer}
+
+header{padding:14px 16px 6px}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.hav{width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:900;flex:none;background:linear-gradient(135deg,var(--vio),var(--cy));border:2px solid rgba(255,255,255,.25)}
+.hav img{width:100%;height:100%;object-fit:cover}
+.who small{display:block;color:var(--sub);font-size:12px}
+.who b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.hb{display:flex;gap:8px}
+.ib{position:relative;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(12px);cursor:pointer;color:var(--tx)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer}
+.bal-card{position:relative;overflow:hidden;margin-top:8px;border-radius:30px;padding:18px;background:linear-gradient(145deg,rgba(44,36,100,.95),rgba(14,12,40,.95));border:1px solid var(--gb);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.bal-card::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;top:-95px;inset-inline-end:-60px;background:radial-gradient(circle,rgba(139,92,255,.55),transparent 65%);pointer-events:none}
+.bt{position:relative;display:flex;align-items:center;gap:8px}
+.bt small{margin-inline-start:auto;color:var(--sub)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;background:rgba(61,242,176,.14);border:1px solid rgba(61,242,176,.35);color:var(--ok)}
+.pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pill em{font-style:normal}.pill b{direction:ltr}
+.eye{background:none;border:0;color:var(--sub);cursor:pointer;display:grid;place-items:center}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bal-card h1{position:relative;text-align:center;font-size:46px;font-weight:900;margin:12px 0;direction:ltr;background:linear-gradient(180deg,#fff 20%,#ffe39a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,207,90,.3))}
+.bal-card .chips{position:relative}
+.bb{position:relative;display:flex;gap:10px;margin-top:16px}
+.bbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:14px 8px;font-weight:800;cursor:pointer}
+.bbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bbtn.light{background:#fff;color:#12102e}
+.bbtn.dark{background:rgba(255,255,255,.1);border:1px solid var(--gb);color:#fff}
+.bbtn:active{transform:scale(.97)}
+.adcard{display:flex;align-items:center;gap:14px;margin-top:14px}
+.ring.sm{width:138px;height:138px;margin:0;flex:none}
+.ring.sm .in{inset:12px}
+.ainfo .bar{margin:8px 0 4px}
+.ainfo .cta{width:100%;margin:12px 0 0;padding:13px;font-size:15px}
+.sech .all{margin-inline-start:auto;background:none;border:0;color:var(--sub);font-size:24px;line-height:1;cursor:pointer}
+html[dir=rtl] .sech .all{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -141,36 +176,54 @@ nav button.on::after{content:"";position:absolute;bottom:4px;width:20px;height:3
 
 <div id="app" hidden>
   <header>
-    <div class="brand"><i>✦</i> Lumina</div>
-    <select id="lang" aria-label="Language"></select>
+    <div class="who"><div class="hav" id="hAv">?</div><div><small data-i="hello"></small><b id="hName"></b></div></div>
+    <div class="hb">
+      <button class="ib" id="supBtn" type="button" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/></svg></button>
+      <div class="ib"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 3 6 6 7M12 5c-.5 3-3 6-7 8"/><path d="M12 20l4.5-10 4.5 10M13.5 17h6"/></svg><select id="lang" aria-label="Language"></select></div>
+    </div>
   </header>
   <main>
     <section id="p-h" class="pane on">
-      <div class="hero">
-        <small data-i="bal"></small>
+      <div class="bal-card">
+        <div class="bt">
+          <span class="pill"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><em data-i="today"></em> <b id="hToday">+$0</b></span>
+          <small data-i="bal"></small>
+          <button class="eye" id="eyeBtn" type="button" aria-label="Hide"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
         <h1 id="bal">0.00000</h1>
         <div class="chips">
           <span><em data-i="stat"></em> <b id="sAds">0</b></span>
           <span><em data-i="refe"></em> <b id="sRef">$0</b></span>
         </div>
-      </div>
-      <button id="adBtn" class="ring" type="button" aria-label="Lumi">
-        <svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset="1" stop-color="#35e0ff"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="54"/><circle id="arc" class="fg" cx="60" cy="60" r="54"/></svg>
-        <div class="in">
-          <svg class="mascot" viewBox="0 0 120 120"><defs><radialGradient id="mg" cx="38%" cy="28%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffcf5a"/><stop offset="1" stop-color="#ff9a3c"/></radialGradient></defs>
-            <g class="orb"><circle cx="60" cy="8" r="3.5" fill="#35e0ff"/><circle cx="112" cy="60" r="2.5" fill="#ff7aa8"/><circle cx="14" cy="84" r="3" fill="#3df2b0"/></g>
-            <g class="fl"><ellipse cx="60" cy="108" rx="26" ry="4.5" fill="#000" opacity=".25"/>
-              <circle cx="60" cy="58" r="40" fill="url(#mg)"/>
-              <path class="tw" d="M60 12l3.2 7.4 7.8.9-5.8 5.3 1.6 7.7-6.8-4-6.8 4 1.6-7.7-5.8-5.3 7.8-.9z" fill="#fff"/>
-              <g class="eyes"><ellipse cx="46" cy="58" rx="5.5" ry="7.5" fill="#2b1a66"/><ellipse cx="74" cy="58" rx="5.5" ry="7.5" fill="#2b1a66"/><circle cx="48" cy="55" r="2.2" fill="#fff"/><circle cx="76" cy="55" r="2.2" fill="#fff"/></g>
-              <path class="mouth" d="M50 74q10 9 20 0" stroke="#2b1a66" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <circle cx="36" cy="70" r="5" fill="#ff7aa8" opacity=".55"/><circle cx="84" cy="70" r="5" fill="#ff7aa8" opacity=".55"/>
-            </g></svg>
+        <div class="bb">
+          <button class="bbtn light" id="goW" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span data-i="wd"></span></button>
+          <button class="bbtn dark" id="goF" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M19 4v6M16 7h6"/></svg><span data-i="inv"></span></button>
         </div>
-        <div id="fx"></div>
-      </button>
-      <button id="adBtn2" class="cta" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2a1a00"><path d="M7 4.5v15l13-7.5z"/></svg><b data-i="watch"></b><small id="perAd"></small></button>
-      <p class="cap"><span data-i="today"></span>: <b id="tCnt" style="direction:ltr;display:inline-block">0/50</b></p>
+      </div>
+      <div class="card adcard">
+        <button id="adBtn" class="ring sm" type="button" aria-label="Lumi">
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset="1" stop-color="#35e0ff"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="54"/><circle id="arc" class="fg" cx="60" cy="60" r="54"/></svg>
+          <div class="in">
+            <svg class="mascot" viewBox="0 0 120 120"><defs><radialGradient id="mg" cx="38%" cy="28%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffcf5a"/><stop offset="1" stop-color="#ff9a3c"/></radialGradient></defs>
+              <g class="orb"><circle cx="60" cy="8" r="3.5" fill="#35e0ff"/><circle cx="112" cy="60" r="2.5" fill="#ff7aa8"/><circle cx="14" cy="84" r="3" fill="#3df2b0"/></g>
+              <g class="fl"><ellipse cx="60" cy="108" rx="26" ry="4.5" fill="#000" opacity=".25"/>
+                <circle cx="60" cy="58" r="40" fill="url(#mg)"/>
+                <path class="tw" d="M60 12l3.2 7.4 7.8.9-5.8 5.3 1.6 7.7-6.8-4-6.8 4 1.6-7.7-5.8-5.3 7.8-.9z" fill="#fff"/>
+                <g class="eyes"><ellipse cx="46" cy="58" rx="5.5" ry="7.5" fill="#2b1a66"/><ellipse cx="74" cy="58" rx="5.5" ry="7.5" fill="#2b1a66"/><circle cx="48" cy="55" r="2.2" fill="#fff"/><circle cx="76" cy="55" r="2.2" fill="#fff"/></g>
+                <path class="mouth" d="M50 74q10 9 20 0" stroke="#2b1a66" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="36" cy="70" r="5" fill="#ff7aa8" opacity=".55"/><circle cx="84" cy="70" r="5" fill="#ff7aa8" opacity=".55"/>
+              </g></svg>
+          </div>
+          <div id="fx"></div>
+        </button>
+        <div class="ainfo grow">
+          <div class="lbl"><span data-i="today"></span><b id="tCnt">0/50</b></div>
+          <div class="bar"><i id="adBar"></i></div>
+          <button id="adBtn2" class="cta" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2a1a00"><path d="M7 4.5v15l13-7.5z"/></svg><b data-i="watch"></b><small id="perAd"></small></button>
+        </div>
+      </div>
+      <div class="sech"><h3 data-i="tk"></h3><em id="openCnt">0</em><button class="all" id="allT" type="button">›</button></div>
+      <div id="hTasks"></div>
     </section>
 
     <section id="p-t" class="pane">
@@ -275,16 +328,16 @@ tr:{h:"Ana Sayfa",t:"Görevler",f:"Arkadaşlar",w:"Cüzdan",bal:"Bakiye (USDT)",
 const NAMES={en:"English",es:"Español",fr:"Français",pt:"Português",ru:"Русский",ar:"العربية",fa:"فارسی",hi:"हिन्दी",id:"Bahasa Indonesia",tr:"Türkçe"};
 
 const X={
-en:{max:"Max",paste:"Paste",avl:"Available",meth:"Payment method",yf:"Your friends",nof:"No friends yet",nofd:"Invite friends and earn when they become active.",a1:"Active",a0:"Not active yet"},
-es:{max:"Máx.",paste:"Pegar",avl:"Disponible",meth:"Método de pago",yf:"Tus amigos",nof:"Aún no hay amigos",nofd:"Invita amigos y gana cuando se activen.",a1:"Activo",a0:"Aún no activo"},
-fr:{max:"Max",paste:"Coller",avl:"Disponible",meth:"Moyen de paiement",yf:"Vos amis",nof:"Pas encore d'amis",nofd:"Invitez des amis et gagnez quand ils deviennent actifs.",a1:"Actif",a0:"Pas encore actif"},
-pt:{max:"Máx.",paste:"Colar",avl:"Disponível",meth:"Método de pagamento",yf:"Seus amigos",nof:"Nenhum amigo ainda",nofd:"Convide amigos e ganhe quando eles ficarem ativos.",a1:"Ativo",a0:"Ainda não ativo"},
-ru:{max:"Макс.",paste:"Вставить",avl:"Доступно",meth:"Способ оплаты",yf:"Ваши друзья",nof:"Друзей пока нет",nofd:"Приглашайте друзей и получайте награду, когда они станут активными.",a1:"Активен",a0:"Пока не активен"},
-ar:{max:"الأقصى",paste:"لصق",avl:"المتاح",meth:"طريقة الدفع",yf:"أصدقاؤك",nof:"لا يوجد أصدقاء بعد",nofd:"ادعُ أصدقاءك واربح عندما يصبحون نشطين.",a1:"نشط",a0:"غير نشط بعد"},
-fa:{max:"حداکثر",paste:"پیست",avl:"موجودی قابل استفاده",meth:"روش پرداخت",yf:"دوستان شما",nof:"هنوز دوستی نداری",nofd:"دوستانت را دعوت کن و با فعال شدنشان پاداش بگیر.",a1:"فعال",a0:"هنوز فعال نشده"},
-hi:{max:"अधिकतम",paste:"पेस्ट",avl:"उपलब्ध",meth:"भुगतान विधि",yf:"आपके दोस्त",nof:"अभी कोई दोस्त नहीं",nofd:"दोस्तों को आमंत्रित करें और उनके सक्रिय होने पर कमाएँ।",a1:"सक्रिय",a0:"अभी सक्रिय नहीं"},
-id:{max:"Maks",paste:"Tempel",avl:"Tersedia",meth:"Metode pembayaran",yf:"Teman kamu",nof:"Belum ada teman",nofd:"Undang teman dan dapatkan hadiah saat mereka aktif.",a1:"Aktif",a0:"Belum aktif"},
-tr:{max:"Maks",paste:"Yapıştır",avl:"Kullanılabilir",meth:"Ödeme yöntemi",yf:"Arkadaşların",nof:"Henüz arkadaş yok",nofd:"Arkadaşlarını davet et, aktif olunca kazan.",a1:"Aktif",a0:"Henüz aktif değil"}};
+en:{hello:"Hello",max:"Max",paste:"Paste",avl:"Available",meth:"Payment method",yf:"Your friends",nof:"No friends yet",nofd:"Invite friends and earn when they become active.",a1:"Active",a0:"Not active yet"},
+es:{hello:"Hola",max:"Máx.",paste:"Pegar",avl:"Disponible",meth:"Método de pago",yf:"Tus amigos",nof:"Aún no hay amigos",nofd:"Invita amigos y gana cuando se activen.",a1:"Activo",a0:"Aún no activo"},
+fr:{hello:"Bonjour",max:"Max",paste:"Coller",avl:"Disponible",meth:"Moyen de paiement",yf:"Vos amis",nof:"Pas encore d'amis",nofd:"Invitez des amis et gagnez quand ils deviennent actifs.",a1:"Actif",a0:"Pas encore actif"},
+pt:{hello:"Olá",max:"Máx.",paste:"Colar",avl:"Disponível",meth:"Método de pagamento",yf:"Seus amigos",nof:"Nenhum amigo ainda",nofd:"Convide amigos e ganhe quando eles ficarem ativos.",a1:"Ativo",a0:"Ainda não ativo"},
+ru:{hello:"Привет",max:"Макс.",paste:"Вставить",avl:"Доступно",meth:"Способ оплаты",yf:"Ваши друзья",nof:"Друзей пока нет",nofd:"Приглашайте друзей и получайте награду, когда они станут активными.",a1:"Активен",a0:"Пока не активен"},
+ar:{hello:"مرحبًا",max:"الأقصى",paste:"لصق",avl:"المتاح",meth:"طريقة الدفع",yf:"أصدقاؤك",nof:"لا يوجد أصدقاء بعد",nofd:"ادعُ أصدقاءك واربح عندما يصبحون نشطين.",a1:"نشط",a0:"غير نشط بعد"},
+fa:{hello:"سلام",max:"حداکثر",paste:"پیست",avl:"موجودی قابل استفاده",meth:"روش پرداخت",yf:"دوستان شما",nof:"هنوز دوستی نداری",nofd:"دوستانت را دعوت کن و با فعال شدنشان پاداش بگیر.",a1:"فعال",a0:"هنوز فعال نشده"},
+hi:{hello:"नमस्ते",max:"अधिकतम",paste:"पेस्ट",avl:"उपलब्ध",meth:"भुगतान विधि",yf:"आपके दोस्त",nof:"अभी कोई दोस्त नहीं",nofd:"दोस्तों को आमंत्रित करें और उनके सक्रिय होने पर कमाएँ।",a1:"सक्रिय",a0:"अभी सक्रिय नहीं"},
+id:{hello:"Halo",max:"Maks",paste:"Tempel",avl:"Tersedia",meth:"Metode pembayaran",yf:"Teman kamu",nof:"Belum ada teman",nofd:"Undang teman dan dapatkan hadiah saat mereka aktif.",a1:"Aktif",a0:"Belum aktif"},
+tr:{hello:"Merhaba",max:"Maks",paste:"Yapıştır",avl:"Kullanılabilir",meth:"Ödeme yöntemi",yf:"Arkadaşların",nof:"Henüz arkadaş yok",nofd:"Arkadaşlarını davet et, aktif olunca kazan.",a1:"Aktif",a0:"Henüz aktif değil"}};
 for(const k in X)Object.assign(L[k],X[k]);
 function emptyState(el,a,b){el.innerHTML='<div class="empty"><div class="eic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></div><b></b><p></p></div>';el.querySelector("b").textContent=a;el.querySelector("p").textContent=b}
 const $=id=>document.getElementById(id);
@@ -318,25 +371,19 @@ function render(){
   tweenBal(U.bal||0);
   $("sAds").textContent=ads;
   $("sRef").textContent="$"+(U.refEarn||0).toFixed(4);
-  $("tCnt").textContent=d+"/"+C.dailyCap;
+  $("tCnt").textContent=d+"/"+C.dailyCap;$("adBar").style.width=Math.min(d/C.dailyCap,1)*100+"%";$("hToday").textContent="+$"+(d*C.adReward).toFixed(5);
   $("arc").style.strokeDashoffset=339.3*(1-Math.min(d/C.dailyCap,1));
   $("perAd").textContent="+$"+C.adReward+" "+t("per");
   // tasks
-  const tl=$("tList");tl.innerHTML="";
+  const tl=$("tList"),th=$("hTasks");tl.innerHTML="";th.innerHTML="";
+  let open=0;
   C.tasks.forEach(k=>{
     const done=!!(U.tasks&&U.tasks[k.id]);
-    const el=document.createElement("div");el.className="task";
-    const ic=document.createElement("div");ic.className="ic";ic.innerHTML=ICON_TG;
-    const g=document.createElement("div");g.className="grow";
-    const b=document.createElement("b");b.textContent=k.title;
-    const em=document.createElement("em");em.textContent="+$"+C.taskReward;
-    g.append(b,em);
-    const btn=document.createElement("button");btn.type="button";btn.className="btn";
-    if(done){btn.className="btn ok";btn.textContent="✓ "+t("done")}
-    else if(clicked[k.id]){btn.textContent=t("chk");btn.onclick=()=>checkTask(k)}
-    else{btn.textContent=t("join");btn.onclick=()=>openTask(k)}
-    el.append(ic,g,btn);tl.append(el);
+    tl.append(taskCard(k,done));
+    if(!done){open++;if(open<=2)th.append(taskCard(k,false))}
   });
+  $("openCnt").textContent=open;
+  if(!open){th.innerHTML='<div class="card empty"><b></b></div>';th.querySelector("b").textContent="✓ "+t("done")}
   // friends
   const fr=Object.values(REFS);const fa=fr.filter(x=>x&&x.active).length;
   $("fRef").textContent="$"+(U.refEarn||0).toFixed(2);$("fAll").textContent=fr.length;$("fCnt").textContent=fr.length;
@@ -371,10 +418,24 @@ function render(){
 
 /* ---------- افکت‌ها ---------- */
 const ICON_TG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3L2.5 10.5l6.5 2.5 2 6.5 3-4.5 4.5 3.5z"/><path d="M9 13l12.5-10"/></svg>';
+function taskCard(k,done){
+  const el=document.createElement("div");el.className="task";
+  const ic=document.createElement("div");ic.className="ic";ic.innerHTML=ICON_TG;
+  const g=document.createElement("div");g.className="grow";
+  const b=document.createElement("b");b.textContent=k.title;
+  const em=document.createElement("em");em.textContent="+$"+C.taskReward;
+  g.append(b,em);
+  const btn=document.createElement("button");btn.type="button";btn.className="btn";
+  if(done){btn.className="btn ok";btn.textContent="✓ "+t("done")}
+  else if(clicked[k.id]){btn.textContent=t("chk");btn.onclick=()=>checkTask(k)}
+  else{btn.textContent=t("join");btn.onclick=()=>openTask(k)}
+  el.append(ic,g,btn);return el;
+}
 const hap=k=>{try{k?tg?.HapticFeedback?.notificationOccurred(k):tg?.HapticFeedback?.impactOccurred("light")}catch(e){}};
-let shown=0;
+let shown=0,hid=false;
 function tweenBal(to){
   const el=$("bal"),from=shown;shown=to;
+  if(hid){el.textContent="•••••";return}
   if(from===to){el.textContent=to.toFixed(5);return}
   const t0=performance.now();
   (function f(n){const p=Math.min((n-t0)/700,1);el.textContent=(from+(to-from)*(1-Math.pow(1-p,3))).toFixed(5);if(p<1)requestAnimationFrame(f)})(t0);
@@ -525,10 +586,13 @@ async function boot(){
     sel.value=lang;
     sel.onchange=()=>{lang=sel.value;try{localStorage.setItem("lr_lang",lang)}catch(e){}applyLang()};
     $("invLink").value=link();
-    document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{hap();
-      document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-      document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.tab));
-    });
+    const nm=tu?.first_name||"Guest",av=$("hAv");$("hName").textContent=nm;av.textContent=nm.charAt(0).toUpperCase();
+    if(tu?.photo_url){const im=new Image();im.alt="";im.onload=()=>{av.textContent="";av.append(im)};im.src=tu.photo_url}
+    const tab=n=>{hap();document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab===n));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));scrollTo(0,0)};
+    document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+    $("goW").onclick=()=>tab("w");$("goF").onclick=()=>tab("f");$("allT").onclick=()=>tab("t");
+    $("eyeBtn").onclick=()=>{hid=!hid;tweenBal(shown)};
+    $("supBtn").onclick=()=>openLink("https://t.me/Lumina_Chat1");
     $("adBtn").onclick=showAd;$("adBtn2").onclick=showAd;$("copyBtn").onclick=copy;$("shareBtn").onclick=share;$("wBtn").onclick=withdraw;$("maxBtn").onclick=()=>{$("amt").value=(Math.floor((U.bal||0)*100)/100).toFixed(2);hap()};$("pasteBtn").onclick=async()=>{try{$("adr").value=(await navigator.clipboard.readText()).trim()}catch(e){$("adr").focus()}};
     applyLang();
     $("boot").hidden=true;$("app").hidden=false;
