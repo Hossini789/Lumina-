@@ -201,6 +201,9 @@ html[dir=rtl] .sech .all{transform:scaleX(-1)}
 .tkt small{color:var(--ok);font-weight:700;direction:ltr}
 .tkp{display:flex;justify-content:space-between;margin:12px 0 6px;font-size:13px;color:var(--sub)}.tkp b{color:var(--tx);direction:ltr}
 .tk .bar{margin:0}
+
+body{zoom:.9}
+.btn.full:disabled{filter:grayscale(.8);cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -461,6 +464,7 @@ function render(){
     const v=document.createElement("span");v.className="rqv";v.textContent=ok?"✓ "+t("done"):val;
     r.append(i,g,v);rq.append(r);
   });
+  $("wBtn").disabled=wbusy||!(bal>=C.minWithdraw&&fa>=C.needFriends&&nT>=C.needTasks&&ads>=C.needAds);
   const h=$("hist");h.innerHTML="";
   const ws=Object.values(WD).sort((a,b)=>b.at-a.at);$("hCnt").textContent=ws.length;
   if(!ws.length)emptyState(h,t("none"),"");
@@ -509,7 +513,7 @@ function taskCard(k,done){
   el.append(ic,g,btn);return el;
 }
 const hap=k=>{try{k?tg?.HapticFeedback?.notificationOccurred(k):tg?.HapticFeedback?.impactOccurred("light")}catch(e){}};
-let shown=0,hid=false;
+let shown=0,hid=false,wbusy=false;
 function tweenBal(to){
   const el=$("bal"),from=shown;shown=to;
   if(hid){el.textContent="•••••";return}
@@ -623,7 +627,7 @@ async function withdraw(){
   if(fa<C.needFriends)return toast(t("eFr"),1);
   if(!U.active)return toast(t("eReq"),1);
   if(Object.values(WD).some(x=>x.status===0))return toast(t("eOpen"),1);
-  $("wBtn").disabled=true;
+  wbusy=true;$("wBtn").disabled=true;
   try{
     let ok=false;
     await runTransaction(uref,u=>{ok=false;if(!u)return u;if((u.bal||0)<amt)return;u.bal=r6(u.bal-amt);ok=true;return u});
@@ -634,7 +638,7 @@ async function withdraw(){
     }catch(e){await addBal(amt);throw e}
     $("amt").value="";$("adr").value="";toast(t("ok"));
   }catch(e){toast(t("err"),1)}
-  finally{$("wBtn").disabled=false}
+  finally{wbusy=false;render()}
 }
 
 /* ---------- شروع برنامه ---------- */
